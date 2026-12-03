@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartmobilesolution.github.io/sms-tools/assets/data/apps.schema.json",
+  "title": "SMS Website App Registry",
+  "type": "object",
+  "required": ["schema_version", "site", "apps"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "site": {
+      "type": "object",
+      "required": ["brand_name", "support_email", "store_badges"],
+      "properties": {
+        "brand_name": {"type": "string", "minLength": 1},
+        "support_email": {"type": "string", "format": "email"},
+        "store_badges": {
+          "type": "object",
+          "required": ["google_play", "app_store"],
+          "properties": {
+            "google_play": {"type": "string"},
+            "app_store": {"type": "string"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "apps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slug", "website_visibility", "name", "short_name", "kicker", "short_description", "icon", "platforms", "stores", "detail_page"],
+        "properties": {
+          "slug": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+          "website_visibility": {"enum": ["draft", "public"]},
+          "name": {"type": "string", "minLength": 1},
+          "short_name": {"type": "string", "minLength": 1},
+          "kicker": {"type": "string", "minLength": 1},
+          "short_description": {"type": "string", "minLength": 1},
+          "icon": {"type": "string"},
+          "platforms": {"type": "array", "items": {"enum": ["android", "ios"]}, "minItems": 1, "uniqueItems": true},
+          "stores": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["store", "show_badge", "url"],
+              "properties": {
+                "store": {"enum": ["google_play", "app_store"]},
+                "show_badge": {"type": "boolean"},
+                "url": {"type": ["string", "null"], "format": "uri"}
+              },
+              "additionalProperties": false
+            }
+          },
+          "detail_page": {
+            "type": "object",
+            "required": ["mode"],
+            "properties": {"mode": {"enum": ["custom", "template"]}},
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

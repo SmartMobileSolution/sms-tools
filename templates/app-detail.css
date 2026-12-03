@@ -1,0 +1,10 @@
+/* Standard detail-page template generated from assets/data/apps.json. */
+.generated-app-detail .generated-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.generated-app-detail .generated-plan-card{padding:26px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 32px rgba(13,70,62,.045)}
+.generated-app-detail .generated-plan-card h3{font:800 20px/1.35 Manrope,sans-serif;margin:12px 0;color:var(--ink)}
+.generated-app-detail .generated-plan-card p,.generated-app-detail .generated-plan-card li{font-size:14px;color:var(--muted)}
+.generated-app-detail .generated-plan-card ul{padding-left:20px}
+.generated-app-detail .generated-app-gallery .screenshot-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.generated-app-detail .generated-app-gallery .screenshot-card img{aspect-ratio:auto;object-fit:contain;height:auto;background:#f3f6fa}
+@media(max-width:980px){.generated-app-detail .generated-app-gallery .screenshot-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.generated-app-detail .generated-plan-grid,.generated-app-detail .generated-app-gallery .screenshot-gallery{grid-template-columns:1fr}}

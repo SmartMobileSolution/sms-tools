@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "site": {
+    "brand_name": "Smart Mobile Solution (SMS)",
+    "support_email": "help.mobilesolution@gmail.com",
+    "store_badges": {
+      "google_play": "assets/images/googleplay-badge.webp",
+      "app_store": "assets/images/appstore-badge.svg"
+    }
+  },
+  "apps": [
+    {
+      "slug": "pictarow",
+      "display_order": 10,
+      "website_visibility": "public",
+      "name": "Pictarow: Photo to Table",
+      "short_name": "Pictarow",
+      "kicker": "IOS · ANDROID · PRODUCTIVITY",
+      "short_description": "Turn table photos into editable spreadsheet data. Review and correct cells, save your tables, and export as XLSX or CSV.",
+      "icon": "assets/images/pictarow-icon.webp",
+      "icon_alt": "Pictarow app icon",
+      "platforms": ["ios", "android"],
+      "status_label": "IOS · ANDROID",
+      "card_style": "pictarow",
+      "tags": ["Photo to Table", "Editable Data", "XLSX & CSV"],
+      "stores": [
+        {"store": "google_play", "show_badge": true, "url": null},
+        {"store": "app_store", "show_badge": true, "url": null}
+      ],
+      "links": {
+        "detail": true,
+        "terms_in_apps_directory": true
+      },
+      "privacy": {
+        "kicker": "IOS · PRODUCTIVITY",
+        "description": "Review the privacy practices for table recognition, local data storage, optional iCloud Sync, analytics and advertising.",
+        "show_icon": false,
+        "policies": [
+          {"language": "en", "label": "English", "link_label": "Privacy Policy", "path": "privacy/pictarow/"}
+        ],
+        "terms_path": "terms/pictarow/"
+      },
+      "detail_page": {
+        "mode": "custom"
+      }
+    },
+    {
+      "slug": "kids-safe",
+      "display_order": 20,
+      "website_visibility": "public",
+      "name": "Kids Safe: Parent Control",
+      "short_name": "Kids Safe",
+      "kicker": "ANDROID · PARENTAL CONTROLS",
+      "short_description": "Help manage which apps children can access when borrowing a parent's Android phone, with allowed-app lists and time-limited Kids Mode sessions.",
+      "icon": "assets/images/kids-safe-icon.svg",
+      "icon_alt": "Kids Safe: Parent Control app icon",
+      "platforms": ["android"],
+      "status_label": "ANDROID",
+      "card_style": "default",
+      "tags": ["Kids Mode", "Allowed apps", "Parent PIN"],
+      "stores": [
+        {"store": "google_play", "show_badge": true, "url": "https://play.google.com/store/apps/details?id=org.app.kidsmode"}
+      ],
+      "links": {
+        "detail": true,
+        "terms_in_apps_directory": false
+      },
+      "privacy": {
+        "kicker": "ANDROID · PARENTAL CONTROLS",
+        "description": "Learn how Kids Safe handles information when parents manage app access during supervised Kids Mode sessions.",
+        "show_icon": true,
+        "policies": [
+          {"language": "en", "label": "English", "link_label": "Privacy Policy — English", "path": "privacy/kids-safe/"},
+          {"language": "vi", "label": "Tiếng Việt", "link_label": "Chính sách quyền riêng tư — Tiếng Việt", "path": "privacy/kids-safe/vi/"}
+        ]
+      },
+      "detail_page": {
+        "mode": "custom"
+      }
+    },
+    {
+      "slug": "app-locker",
+      "display_order": 30,
+      "website_visibility": "public",
+      "name": "App Locker: Lock Apps",
+      "short_name": "App Locker",
+      "kicker": "ANDROID · PRIVACY TOOLS",
+      "short_description": "Add an extra layer of privacy to the apps you choose to lock, and protect personal photos and videos with App Locker.",
+      "icon": "assets/images/app-locker-icon.webp",
+      "icon_alt": "App Locker: Lock Apps app icon",
+      "platforms": ["android"],
+      "status_label": "ANDROID",
+      "card_style": "secondary",
+      "tags": ["App Lock", "Photo & Video Protection", "Premium"],
+      "stores": [
+        {"store": "google_play", "show_badge": true, "url": "https://play.google.com/store/apps/details?id=org.app.secure.locker"}
+      ],
+      "links": {
+        "detail": true,
+        "terms_in_apps_directory": false
+      },
+      "privacy": {
+        "kicker": "ANDROID · PRIVACY TOOLS",
+        "description": "Review how App Locker describes the information processed by the app and its third-party advertising SDKs.",
+        "show_icon": true,
+        "policies": [
+          {"language": "en", "label": "English", "link_label": "Privacy Policy — English", "path": "privacy/app-locker/"}
+        ]
+      },
+      "detail_page": {
+        "mode": "custom"
+      }
+    }
+  ]
+}

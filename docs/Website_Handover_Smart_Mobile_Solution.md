@@ -1,6 +1,6 @@
 # TÀI LIỆU BÀN GIAO WEBSITE — SMART MOBILE SOLUTION (SMS)
 
-**Cập nhật lần cuối:** 23/11/2026  
+**Cập nhật lần cuối:** 03/12/2026  
 **Repository:** `SmartMobileSolution/sms-tools`  
 **Branch:** `main`  
 **Website:** https://smartmobilesolution.github.io/sms-tools/
@@ -430,3 +430,37 @@ This section is the latest operational snapshot and supersedes earlier notes whe
 - Source images were inspected and remain the owner-committed WebP files at 1320 × 2868; no low-resolution thumbnails were substituted and no source image was modified.
 - The correction changes only display CSS; HTML image sources and asset files remain unchanged.
 - Files changed: `assets/css/styles.css`, `README.md`, and this handoff document.
+
+
+## 28. App Launch Pipeline — M1 + M2 implementation (03 December 2026)
+
+### M1 — Standard App Launch Package
+- Added `app-packages/_template/` with APP_BRIEF, PRODUCT_FEATURES, MONETIZATION, PRIVACY_DATA_FLOW, STORE_INFORMATION, PRIVACY_POLICY_SOURCE and TERMS_SOURCE, plus icon and screenshot guidance.
+- Added `app-packages/README.md` and `tools/new_app.py`. Run `python3 tools/new_app.py --slug my-new-app --name "My New App"` to scaffold the package and add a draft registry entry.
+
+### M2 — Manifest-driven static website generator
+- Added canonical `assets/data/apps.json` and `assets/data/apps.schema.json`.
+- Registered Pictarow, Kids Safe and App Locker with known platform metadata, supplied store URLs, badge availability and existing Privacy Policy / Terms links.
+- Their bespoke detail pages use `detail_page.mode: "custom"` and are not overwritten.
+- Added shared card/privacy/detail templates and `tools/build_site.py`. It updates marked regions in Home, Apps Directory and Privacy Directory, and generates detail pages for apps with `detail_page.mode: "template"`.
+- Validation checks manifest version, slug uniqueness/format, icons, badges, store/platform compatibility, URL hosts, template screenshots and existing Privacy/Terms destinations.
+- Legal/privacy page bodies are not generated from inferred behavior. No dummy store URLs are created and original assets are not modified.
+
+### Commands and tests
+- `python3 tools/new_app.py --slug my-new-app --name "My New App"`
+- `python3 tools/build_site.py --build`
+- `python3 tools/build_site.py --check`
+- `python3 -m unittest discover -s tests`
+- Local fixture checks exercised generated listings, drift checking, draft scaffolding and a template detail page. Four unit tests passed. Full browser review remains part of publication QA.
+
+### New app routine
+1. Scaffold a draft package.
+2. Complete Markdown source files and add original icon/screenshots.
+3. Complete `assets/data/apps.json` using confirmed website-ready facts.
+4. Add store URLs only when public; otherwise keep them null.
+5. Create/approve Privacy Policy and Terms separately where applicable.
+6. Set `website_visibility` to `public` only after approval.
+7. Use `detail_page.mode: "template"` or `custom` as appropriate.
+8. Run build, check, tests, visual review and deployment verification.
+
+This preserves static HTML/CSS/JS and GitHub Pages. No frontend framework, package manager or third-party Python dependency was added.
