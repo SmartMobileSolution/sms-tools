@@ -10,23 +10,50 @@ permissions:
 jobs:
   smoke:
     name: live-site-smoke-test
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (
-        github.event_name == 'deployment_status' &&
-        github.event.deployment_status.state == 'success'
-      )
     runs-on: ubuntu-latest
     steps:
+      - name: Decide whether this is a successful deployment
+        id: gate
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import os
+
+          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as event_file:
+              event = json.load(event_file)
+
+          event_name = os.environ.get("GITHUB_EVENT_NAME", "")
+          status = event.get("deployment_status", {}).get("state", "")
+          deployment = event.get("deployment", {})
+          environment = deployment.get("environment", "")
+          ref = deployment.get("ref", "")
+          sha = deployment.get("sha", "")
+
+          print(f"Event: {event_name}")
+          print(f"Deployment status: {status or '(not present)'}")
+          print(f"Environment: {environment or '(not present)'}")
+          print(f"Ref: {ref or '(not present)'}")
+          print(f"Deployment SHA: {sha or '(not present)'}")
+
+          run_smoke = event_name == "workflow_dispatch" or status.lower() == "success"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"run_smoke={'true' if run_smoke else 'false'}\n")
+          print(f"Run live smoke test: {run_smoke}")
+          PY
+
       - name: Check out the deployed commit
+        if: steps.gate.outputs.run_smoke == 'true'
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.deployment.sha || github.sha }}
 
       - name: Set up Python
+        if: steps.gate.outputs.run_smoke == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Verify public GitHub Pages pages and badge assets
+        if: steps.gate.outputs.run_smoke == 'true'
         run: python tools/smoke_test_live.py --base-url https://smartmobilesolution.github.io/sms-tools
