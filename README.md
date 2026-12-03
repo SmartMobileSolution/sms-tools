@@ -196,6 +196,6 @@ See [docs/APP_LAUNCH_PIPELINE.md](docs/APP_LAUNCH_PIPELINE.md) for the repeatabl
 
 - Pull requests and pushes to `main` run **Site quality checks**: JSON parsing, Python unit tests, manifest-driven generation, generated-output verification, HTML/local-link/CSS-asset audit and whitespace checks.
 - The QA job fails when generator output is not committed. Run `python tools/build_site.py --build`, review and commit generated pages before merging.
-- After GitHub Pages reports a successful `github-pages` deployment, the **Post-deploy site smoke test** checks the live Home, Apps, three app detail pages, Privacy Directory and official Google Play/App Store badge assets over HTTPS. It can also be started manually with `workflow_dispatch`.
+- After GitHub Pages emits a successful deployment-status event, the **Post-deploy site smoke test** checks the live Home, Apps, three app detail pages, Privacy Directory and official Google Play/App Store badge assets over HTTPS. It can also be started manually with `workflow_dispatch`.
 - Local static validation is network-independent. Only the post-deploy smoke test requests the public website.
 - Repository branch protection / required-check settings have not been changed. To make QA a mandatory merge gate, require the `Site quality checks / validate` check in GitHub branch protection. The built-in Pages deployment remains GitHub-managed.
