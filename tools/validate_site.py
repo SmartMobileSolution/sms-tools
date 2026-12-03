@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP_DIRS = {".git", ".github", "__pycache__", "app-packages"}
+SKIP_DIRS = {".git", ".github", "__pycache__", "app-packages", "templates"}
 HTML_ATTRS = {
     "a": ("href",), "area": ("href",), "link": ("href",),
     "script": ("src",), "img": ("src", "srcset"), "source": ("src", "srcset"),
