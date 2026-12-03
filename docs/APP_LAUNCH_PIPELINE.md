@@ -137,7 +137,7 @@ The audit is local and deterministic; it does not make external network requests
 
 ### Post-deploy smoke test
 
-The `.github/workflows/site-smoke.yml` workflow listens for completion of GitHub's built-in `pages build and deployment` workflow. After a successful deployment from `main`, it runs `tools/smoke_test_live.py` against:
+The `.github/workflows/site-smoke.yml` workflow listens for a successful `deployment_status` event in the `github-pages` environment. It can also be started manually with `workflow_dispatch`. It runs `tools/smoke_test_live.py` against:
 
 - Home, Apps Directory and Privacy Directory.
 - Pictarow, Kids Safe and App Locker detail pages.

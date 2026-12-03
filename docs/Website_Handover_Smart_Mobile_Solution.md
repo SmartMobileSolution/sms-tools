@@ -481,8 +481,8 @@ This preserves static HTML/CSS/JS and GitHub Pages. No frontend framework, packa
 - Added `tests/test_site_audit.py` for local URL resolution, root-relative paths, ignored external/data URLs, traversal rejection and fragment handling.
 
 ### Post-deploy live verification
-- Added `.github/workflows/site-smoke.yml`, triggered after GitHub's built-in `pages build and deployment` workflow completes.
-- It runs only for successful deployments from `main`.
+- Added `.github/workflows/site-smoke.yml`, triggered by a successful `deployment_status` event in the `github-pages` environment, with a manual `workflow_dispatch` option.
+- It runs after the GitHub Pages deployment status is successful; the script verifies the current public site.
 - Added `tools/smoke_test_live.py` to request the live Home, Apps Directory, Privacy Directory, Pictarow/Kids Safe/App Locker detail pages, and both official store badge assets.
 - The smoke test verifies HTTP 200, content type, expected page markers and non-empty image asset bodies. It retries transient HTTP/network failures.
 
