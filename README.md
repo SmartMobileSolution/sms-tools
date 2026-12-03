@@ -79,7 +79,7 @@ Google Play URLs were supplied by the site owner. Do not infer or invent additio
     └── Website_Handover_Smart_Mobile_Solution.md
 ```
 
-This is a lightweight static website built with HTML, CSS and JavaScript. There is no documented frontend framework, package manager, or separate build pipeline. GitHub Pages deploys the static site.
+This is a lightweight static website built with HTML, CSS and JavaScript. It has no frontend framework or Node package manager. Python standard-library scripts generate app listings and standard detail pages; GitHub Actions runs quality checks and a post-deploy smoke test. GitHub Pages continues to publish the static site from the `main` branch.
 
 ## Current implementation notes
 
@@ -190,3 +190,12 @@ See [docs/APP_LAUNCH_PIPELINE.md](docs/APP_LAUNCH_PIPELINE.md) for the repeatabl
 - Existing Pictarow, Kids Safe and App Locker detail pages remain custom and are not overwritten.
 - Commands: `python3 tools/build_site.py --build`, `python3 tools/build_site.py --check`, `python3 -m unittest discover -s tests`.
 - Store URLs stay null until real public listings exist. Legal content remains owner-approved and is not inferred from data-flow notes.
+
+
+## App Launch Pipeline — M3 automated QA
+
+- Pull requests and pushes to `main` run **Site quality checks**: JSON parsing, Python unit tests, manifest-driven generation, generated-output verification, HTML/local-link/CSS-asset audit and whitespace checks.
+- The QA job fails when generator output is not committed. Run `python tools/build_site.py --build`, review and commit generated pages before merging.
+- After GitHub's built-in **pages build and deployment** workflow succeeds for `main`, **Post-deploy site smoke test** checks the live Home, Apps, three app detail pages, Privacy Directory and official Google Play/App Store badge assets over HTTPS.
+- Local static validation is network-independent. Only the post-deploy smoke test requests the public website.
+- Repository branch protection / required-check settings have not been changed. To make QA a mandatory merge gate, require the `Site quality checks / validate` check in GitHub branch protection. The built-in Pages deployment remains GitHub-managed.

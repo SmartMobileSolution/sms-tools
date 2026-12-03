@@ -116,3 +116,52 @@ The manifest includes:
 - Pictarow — iOS and Android badges, no public store URLs yet; custom detail page; current platform-specific Free/Premium content remains in its custom page.
 - Kids Safe — Android-only, verified Google Play URL; custom detail page; English and Vietnamese Privacy Policy entries.
 - App Locker — Android-only, verified Google Play URL; custom detail page; English Privacy Policy entry.
+
+
+## 9. M3 — Automated QA and post-deploy smoke tests
+
+### Pre-merge / push quality checks
+
+The `.github/workflows/site-quality.yml` workflow runs on pull requests targeting `main`, pushes to `main`, and manual dispatch. It uses Python 3.12 and no third-party Python packages.
+
+The quality job runs, in order:
+
+1. Parse `assets/data/apps.json` as JSON.
+2. Run all unit tests with `python -m unittest discover -s tests -v`.
+3. Run `python tools/build_site.py --build`.
+4. Run `python tools/build_site.py --check`.
+5. Run `python tools/validate_site.py` to audit the public app registry, required HTML metadata, duplicate IDs, image alt attributes, local HTML links and anchors, local CSS asset references, and unresolved template placeholders.
+6. Run `git diff --check` and fail if generation or QA leaves modified/untracked files. This means generated HTML must be committed alongside the manifest/template change.
+
+The audit is local and deterministic; it does not make external network requests or assert that third-party store pages are available.
+
+### Post-deploy smoke test
+
+The `.github/workflows/site-smoke.yml` workflow listens for completion of GitHub's built-in `pages build and deployment` workflow. After a successful deployment from `main`, it runs `tools/smoke_test_live.py` against:
+
+- Home, Apps Directory and Privacy Directory.
+- Pictarow, Kids Safe and App Locker detail pages.
+- The owner-provided Google Play WebP and App Store SVG badge assets.
+
+Each request must return HTTP 200, expected content type, and a small page-content marker (for HTML pages). The script retries transient failures and returns a failing check if any endpoint remains unavailable.
+
+Manual local commands:
+
+    python -m unittest discover -s tests -v
+    python tools/build_site.py --build
+    python tools/build_site.py --check
+    python tools/validate_site.py
+    python tools/smoke_test_live.py --base-url https://smartmobilesolution.github.io/sms-tools
+
+### Deployment gating boundary
+
+GitHub Pages currently uses its GitHub-managed **pages build and deployment** workflow for branch publishing; there is no repository-owned Pages workflow to insert a pre-deploy dependency into. The new quality workflow reports checks on pull requests and pushes, while the built-in Pages workflow remains responsible for deployment. A push directly to `main` can therefore start Pages deployment independently of the quality workflow.
+
+The repository's branch-protection / required-status-check settings have intentionally not been changed. To enforce a true pre-merge gate, a repository owner must require the `Site quality checks / validate` status check for `main` in GitHub settings. The post-deploy smoke test is independent and verifies the public result after Pages deployment.
+
+### M3 boundaries
+
+- No frontend framework, Node package manager or third-party Python dependency was added.
+- No GitHub Pages source/configuration, branch-protection rule or repository setting was changed.
+- Legal policy text is not generated or approved by CI.
+- External store URLs are structurally checked by the app registry; their availability is not tested over the network.

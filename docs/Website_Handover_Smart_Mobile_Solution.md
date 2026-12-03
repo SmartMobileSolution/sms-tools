@@ -464,3 +464,36 @@ This section is the latest operational snapshot and supersedes earlier notes whe
 8. Run build, check, tests, visual review and deployment verification.
 
 This preserves static HTML/CSS/JS and GitHub Pages. No frontend framework, package manager or third-party Python dependency was added.
+
+
+## 29. App Launch Pipeline — M3 automated QA and live smoke tests (03 December 2026)
+
+### Pre-merge / push QA
+- Added `.github/workflows/site-quality.yml`, triggered by pull requests to `main`, pushes to `main` and manual dispatch.
+- The workflow uses Python 3.12 and runs:
+  1. JSON syntax validation for `assets/data/apps.json`.
+  2. Unit tests.
+  3. Static-site generation with `tools/build_site.py --build`.
+  4. Generated-output drift check with `tools/build_site.py --check`.
+  5. `tools/validate_site.py` static audit.
+  6. Whitespace check and a clean-working-tree check so generated output must be committed.
+- Added `tools/validate_site.py` using only Python's standard library. It validates the app registry, custom/template detail-page presence, HTML language/title metadata, duplicate IDs, img alt attributes, unresolved template placeholders, local HTML references and anchors, and local CSS `url()` / `@import` targets. External URLs are not fetched by this checker.
+- Added `tests/test_site_audit.py` for local URL resolution, root-relative paths, ignored external/data URLs, traversal rejection and fragment handling.
+
+### Post-deploy live verification
+- Added `.github/workflows/site-smoke.yml`, triggered after GitHub's built-in `pages build and deployment` workflow completes.
+- It runs only for successful deployments from `main`.
+- Added `tools/smoke_test_live.py` to request the live Home, Apps Directory, Privacy Directory, Pictarow/Kids Safe/App Locker detail pages, and both official store badge assets.
+- The smoke test verifies HTTP 200, content type, expected page markers and non-empty image asset bodies. It retries transient HTTP/network failures.
+
+### Commands
+- `python -m unittest discover -s tests -v`
+- `python tools/build_site.py --build`
+- `python tools/build_site.py --check`
+- `python tools/validate_site.py`
+- `python tools/smoke_test_live.py --base-url https://smartmobilesolution.github.io/sms-tools`
+
+### Deployment-gating limitation
+- The repository currently uses GitHub's GitHub-managed `pages build and deployment` workflow for Pages branch publishing. The new quality workflow runs separately; a direct push to `main` can start the default Pages deployment independently of the quality result.
+- No branch-protection / required-status-check setting and no GitHub Pages source setting was changed. To turn the pull-request QA into a mandatory merge gate, the repository owner must require `Site quality checks / validate` under GitHub branch protection.
+- The post-deploy smoke test remains an independent verification of the public result after deployment.
