@@ -2,11 +2,11 @@
 
 # Chính sách quyền riêng tư của In Thử
 
-Ngày hiệu lực: [NGAY-HIEU-LUC]
+Ngày hiệu lực: 20-02-2022
 
 ## 1. Giới thiệu và phạm vi
 
-Chính sách này áp dụng cho ứng dụng In Thử (tên trên chợ ứng dụng: "In Thử: Mockup bao bì 3D") trên iPhone, iPad và điện thoại Android. Ứng dụng do [TEN-NGUOI-BAN], địa chỉ [DIA-CHI], phát hành (sau đây gọi là "chúng tôi").
+Chính sách này áp dụng cho ứng dụng In Thử (tên trên chợ ứng dụng: "In Thử: Mockup bao bì 3D") trên iPhone, iPad và điện thoại Android. Ứng dụng do Smart Mobile Solution (SMS) phát hành (sau đây gọi là "chúng tôi").
 
 In Thử giúp bạn xem thử bao bì 3D cho sản phẩm của mình: chọn loại bao bì, chọn bố cục, đưa logo và tên shop vào, rồi xuất ảnh hoặc phiếu đặt in để gửi cho xưởng in.
 
@@ -17,7 +17,7 @@ Nói ngắn gọn:
 - Logo, ảnh, tên shop và dự án của bạn chỉ nằm trên điện thoại của bạn.
 - Chúng tôi chỉ ghi nhận một số thao tác sử dụng (ví dụ: bạn đã chọn loại bao bì nào), không gắn với tên tuổi của bạn, để biết người dùng hay bỏ dở ở bước nào và làm app tốt hơn.
 
-Bản đầy đủ của chính sách này được đăng tại [URL-CHINH-SACH].
+Bản đầy đủ của chính sách này được đăng tại https://smartmobilesolution.github.io/sms-tools/privacy/3d-packaging-mockup/vi/.
 
 ## 2. Dữ liệu chúng tôi KHÔNG thu thập
 
@@ -37,7 +37,7 @@ Khi bạn gửi phiếu đặt in cho xưởng in, chính bạn chọn nơi gử
 
 ### Những gì được ghi nhận
 
-App dùng một bộ phân tích của bên thứ ba, [NHÀ CUNG CẤP PHÂN TÍCH] (dự kiến là Firebase Analytics của Google), để ghi nhận các thao tác sau:
+App tích hợp SDK Google Firebase Analytics để thu thập các thống kê sử dụng sau:
 
 - Chọn loại bao bì.
 - Chọn bố cục (chỉ ghi mã bố cục).
@@ -68,7 +68,7 @@ Chúng tôi chỉ xem dữ liệu này ở dạng số liệu tổng hợp (ví 
 
 Bên thứ ba nhận dữ liệu từ app gồm:
 
-- [NHÀ CUNG CẤP PHÂN TÍCH] (dự kiến Firebase Analytics của Google): nhận các thống kê sử dụng ở mục 3. Dữ liệu có thể được lưu trên máy chủ của nhà cung cấp này, kể cả máy chủ đặt ngoài Việt Nam. Nhà cung cấp xử lý dữ liệu theo chính sách và điều khoản của họ.
+- Google Firebase Analytics: nhận và xử lý các thống kê sử dụng ở mục 3. Dữ liệu có thể được lưu trên máy chủ của Google, kể cả máy chủ đặt ngoài Việt Nam. Google xử lý dữ liệu theo chính sách và điều khoản của họ.
 - Apple App Store và Google Play: xử lý thanh toán gói In Thử Pro (xem mục 6).
 
 Chúng tôi không chia sẻ dữ liệu với bên nào khác, trừ khi cơ quan nhà nước có thẩm quyền yêu cầu theo quy định của pháp luật.
@@ -96,7 +96,7 @@ Dữ liệu trên máy bạn:
 
 Dữ liệu thống kê sử dụng:
 
-- Được lưu tại [NHÀ CUNG CẤP PHÂN TÍCH] trong thời hạn lưu giữ do chúng tôi đặt trong công cụ đó, tối đa [THOI-HAN-LUU-PHAN-TICH], sau đó tự động bị xoá.
+- Được thu thập và xử lý thông qua SDK Google Firebase Analytics. Ứng dụng không tự lưu trữ, trực tiếp xử lý dữ liệu thống kê này hoặc cấu hình thời hạn lưu giữ riêng. Việc lưu giữ và xoá dữ liệu được Firebase Analytics thực hiện theo cài đặt và chính sách áp dụng của dịch vụ.
 
 ## 8. Quyền của bạn
 
@@ -107,18 +107,18 @@ Theo quy định, bạn có các quyền như: được biết về việc xử 
 Cách thực hiện các quyền này với In Thử:
 
 - Với dữ liệu trên máy (logo, tên shop, dự án): bạn có toàn quyền xem, sửa và xoá ngay trong app, hoặc xoá app để xoá hết. Chúng tôi không có bản sao nào.
-- Với dữ liệu thống kê sử dụng: hãy gửi yêu cầu tới [EMAIL-HO-TRO]. Cần nói thẳng một giới hạn: vì app không có tài khoản và dữ liệu không gắn với tên, số điện thoại hay email, chúng tôi thường không thể tự tìm ra dữ liệu nào là của bạn. Chúng tôi sẽ xử lý trong khả năng của công cụ phân tích, và nếu không thể xác định được dữ liệu của bạn, chúng tôi sẽ trả lời rõ cho bạn biết. Dữ liệu này cũng tự động bị xoá khi hết thời hạn lưu giữ ở mục 7.
+- Với dữ liệu thống kê sử dụng: hãy gửi yêu cầu tới help.mobilesolution@gmail.com. Cần nói thẳng một giới hạn: vì app không có tài khoản và dữ liệu không gắn với tên, số điện thoại hay email, chúng tôi thường không thể tự tìm ra dữ liệu nào là của bạn. Chúng tôi sẽ xử lý trong khả năng của công cụ phân tích, và nếu không thể xác định được dữ liệu của bạn, chúng tôi sẽ trả lời rõ cho bạn biết.
 - Nếu bạn không muốn tiếp tục gửi thống kê sử dụng, cách hiện có là ngừng dùng và xoá app. Phiên bản hiện tại chưa có nút tắt riêng cho phần thống kê.
 
 Chúng tôi sẽ trả lời yêu cầu của bạn trong thời hạn pháp luật quy định.
 
 ## 9. Trẻ em
 
-In Thử dành cho người từ 18 tuổi trở lên và không nhắm tới trẻ em. Chúng tôi không cố ý thu thập dữ liệu của trẻ em. Nếu bạn biết một trẻ em đang dùng app và lo ngại về dữ liệu, hãy liên hệ [EMAIL-HO-TRO].
+In Thử dành cho người từ 18 tuổi trở lên và không nhắm tới trẻ em. Chúng tôi không cố ý thu thập dữ liệu của trẻ em. Nếu bạn biết một trẻ em đang dùng app và lo ngại về dữ liệu, hãy liên hệ help.mobilesolution@gmail.com.
 
 ## 10. Thay đổi chính sách
 
-Chúng tôi có thể cập nhật chính sách này, ví dụ khi đổi nhà cung cấp phân tích hoặc khi app có tính năng mới. Bản mới sẽ được đăng tại [URL-CHINH-SACH] kèm ngày hiệu lực. Nếu thay đổi quan trọng, chúng tôi sẽ ghi rõ trong phần ghi chú phiên bản mới của app trên chợ ứng dụng.
+Chúng tôi có thể cập nhật chính sách này, ví dụ khi đổi nhà cung cấp phân tích hoặc khi app có tính năng mới. Bản mới sẽ được đăng tại https://smartmobilesolution.github.io/sms-tools/privacy/3d-packaging-mockup/vi/ kèm ngày hiệu lực. Nếu thay đổi quan trọng, chúng tôi sẽ ghi rõ trong phần ghi chú phiên bản mới của app trên chợ ứng dụng.
 
 ## 11. Ngôn ngữ
 
@@ -126,6 +126,5 @@ Chính sách này được đăng bằng tiếng Việt và tiếng Anh. Nếu h
 
 ## 12. Liên hệ
 
-[TEN-NGUOI-BAN]
-Địa chỉ: [DIA-CHI]
-Email: [EMAIL-HO-TRO]
+Smart Mobile Solution (SMS)
+Email: help.mobilesolution@gmail.com

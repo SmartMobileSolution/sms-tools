@@ -2,17 +2,17 @@
 
 # In Thử Terms of Use
 
-Effective date: [NGAY-HIEU-LUC]
+Effective date: 20-02-2022
 
 ## 1. Acceptance of these terms
 
-These terms are an agreement between you and [TEN-NGUOI-BAN], address [DIA-CHI] ("we", "us"), about your use of the In Thử app (store name: "In Thử: Mockup bao bì 3D") on iPhone, iPad and Android.
+These terms are an agreement between you and Smart Mobile Solution (SMS) ("we", "us"), about your use of the In Thử app (store name: "In Thử: Mockup bao bì 3D") on iPhone, iPad and Android.
 
-By downloading and using the app, you agree to these terms and to the Privacy Policy at [URL-CHINH-SACH]. If you do not agree, please do not use the app.
+By downloading and using the app, you agree to these terms and to the Privacy Policy at https://smartmobilesolution.github.io/sms-tools/privacy/3d-packaging-mockup/. If you do not agree, please do not use the app.
 
 You must be 18 or older to use In Thử.
 
-The full version of these terms is published at [URL-DIEU-KHOAN].
+The full version of these terms is published at https://smartmobilesolution.github.io/sms-tools/terms/3d-packaging-mockup/.
 
 ## 2. Description of the service
 
@@ -91,7 +91,7 @@ All your projects, logos and shop names are stored only on your phone. We keep n
 
 If you delete the app, change phones, or lose or damage your phone, your saved projects are lost and we cannot recover them. Images you saved to your phone's photo library remain. If a project matters to you, export its images or print order sheet and keep them somewhere safe.
 
-For details about data, see the Privacy Policy: [URL-CHINH-SACH].
+For details about data, see the Privacy Policy: https://smartmobilesolution.github.io/sms-tools/privacy/3d-packaging-mockup/.
 
 ## 8. Limitation of liability
 
@@ -120,7 +120,7 @@ These terms are governed by the laws of Vietnam. If a dispute arises, both parti
 
 ## 11. Changes to these terms
 
-We may update these terms. The new version will be published at [URL-DIEU-KHOAN] with its effective date. If you continue to use the app after the new version takes effect, you accept the new version.
+We may update these terms. The new version will be published at https://smartmobilesolution.github.io/sms-tools/terms/3d-packaging-mockup/ with its effective date. If you continue to use the app after the new version takes effect, you accept the new version.
 
 ## 12. Language
 
@@ -128,6 +128,5 @@ These terms are published in Vietnamese and English. If the two versions differ,
 
 ## 13. Contact
 
-[TEN-NGUOI-BAN]
-Address: [DIA-CHI]
-Email: [EMAIL-HO-TRO]
+Smart Mobile Solution (SMS)
+Email: help.mobilesolution@gmail.com

@@ -2,11 +2,11 @@
 
 # In Thử Privacy Policy
 
-Effective date: [NGAY-HIEU-LUC]
+Effective date: 20-02-2022
 
 ## 1. Introduction and scope
 
-This policy applies to the In Thử app (store name: "In Thử: Mockup bao bì 3D") on iPhone, iPad and Android phones. The app is published by [TEN-NGUOI-BAN], address [DIA-CHI] ("we", "us").
+This policy applies to the In Thử app (store name: "In Thử: Mockup bao bì 3D") on iPhone, iPad and Android phones. The app is published by Smart Mobile Solution (SMS) ("we", "us").
 
 In Thử lets you preview 3D packaging for your products: choose a packaging type, choose a layout, add your logo and shop name, then export images or a print order sheet to send to a print shop.
 
@@ -17,7 +17,7 @@ In short:
 - Your logo, images, shop name and projects stay only on your phone.
 - We record only a few usage actions (for example, which packaging type you chose), not linked to who you are, so we can see where people drop off and improve the app.
 
-The full version of this policy is published at [URL-CHINH-SACH].
+The full version of this policy is published at https://smartmobilesolution.github.io/sms-tools/privacy/3d-packaging-mockup/.
 
 ## 2. Data we do NOT collect
 
@@ -37,7 +37,7 @@ When you send a print order sheet to a print shop, you choose where it goes (Zal
 
 ### What is recorded
 
-The app uses a third-party analytics service, [NHÀ CUNG CẤP PHÂN TÍCH] (planned: Google's Firebase Analytics), to record the following actions:
+The app integrates Google's Firebase Analytics SDK to collect the following usage statistics:
 
 - Choosing a packaging type.
 - Choosing a layout (only the layout's code is recorded).
@@ -68,7 +68,7 @@ We only look at this data as aggregated figures (for example, what percentage of
 
 The third parties that receive data from the app are:
 
-- [NHÀ CUNG CẤP PHÂN TÍCH] (planned: Google's Firebase Analytics): receives the usage statistics described in section 3. The data may be stored on this provider's servers, including servers located outside Vietnam. The provider processes the data under its own policies and terms.
+- Google Firebase Analytics: receives and processes the usage statistics described in section 3. The data may be stored on Google's servers, including servers located outside Vietnam. Google processes the data under its own policies and terms.
 - Apple App Store and Google Play: process payments for the In Thử Pro plan (see section 6).
 
 We do not share data with anyone else, except when a competent state authority requires it under the law.
@@ -96,7 +96,7 @@ Data on your device:
 
 Usage statistics:
 
-- Are stored with [NHÀ CUNG CẤP PHÂN TÍCH] for the retention period we set in that tool, at most [THOI-HAN-LUU-PHAN-TICH], after which they are deleted automatically.
+- Are collected and processed through Google's Firebase Analytics SDK. The app does not independently store or directly process these statistics, or configure a separate retention period. Their retention and deletion are handled by Firebase Analytics under the service's applicable settings and policies.
 
 ## 8. Your rights
 
@@ -107,18 +107,18 @@ Under the law, you have rights such as: to be informed about the processing of y
 How to exercise these rights with In Thử:
 
 - For data on your device (logo, shop name, projects): you have full control to view, edit and delete it directly in the app, or delete the app to remove everything. We hold no copies.
-- For usage statistics: send your request to [EMAIL-HO-TRO]. One limitation must be stated plainly: because the app has no accounts and the data is not linked to a name, phone number or email, we usually cannot tell which data is yours. We will handle your request as far as the analytics tool allows, and if we cannot identify your data, we will tell you so clearly. This data is also deleted automatically when the retention period in section 7 ends.
+- For usage statistics: send your request to help.mobilesolution@gmail.com. One limitation must be stated plainly: because the app has no accounts and the data is not linked to a name, phone number or email, we usually cannot tell which data is yours. We will handle your request as far as the analytics tool allows, and if we cannot identify your data, we will tell you so clearly.
 - If you no longer want to send usage statistics, the current way is to stop using and delete the app. The current version does not have a separate switch to turn statistics off.
 
 We will respond to your request within the time limit set by law.
 
 ## 9. Children
 
-In Thử is intended for people aged 18 and over and is not directed at children. We do not knowingly collect data from children. If you know a child is using the app and are concerned about their data, contact [EMAIL-HO-TRO].
+In Thử is intended for people aged 18 and over and is not directed at children. We do not knowingly collect data from children. If you know a child is using the app and are concerned about their data, contact help.mobilesolution@gmail.com.
 
 ## 10. Changes to this policy
 
-We may update this policy, for example when we change analytics provider or when the app gains new features. The new version will be published at [URL-CHINH-SACH] with its effective date. For significant changes, we will also say so in the release notes of the new app version on the app stores.
+We may update this policy, for example when we change analytics provider or when the app gains new features. The new version will be published at https://smartmobilesolution.github.io/sms-tools/privacy/3d-packaging-mockup/ with its effective date. For significant changes, we will also say so in the release notes of the new app version on the app stores.
 
 ## 11. Language
 
@@ -126,6 +126,5 @@ This policy is published in Vietnamese and English. If the two versions differ, 
 
 ## 12. Contact
 
-[TEN-NGUOI-BAN]
-Address: [DIA-CHI]
-Email: [EMAIL-HO-TRO]
+Smart Mobile Solution (SMS)
+Email: help.mobilesolution@gmail.com

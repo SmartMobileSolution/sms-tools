@@ -187,6 +187,29 @@
         "workflow": [],
         "screenshots": [],
         "plans": []
+      },
+      "links": {
+        "detail": true,
+        "terms_in_apps_directory": true
+      },
+      "privacy": {
+        "description": "Privacy and Terms information for In Thử, including locally stored projects, usage statistics, analytics and app-store payments.",
+        "show_icon": true,
+        "policies": [
+          {
+            "language": "en",
+            "label": "English",
+            "link_label": "Privacy Policy — English",
+            "path": "privacy/3d-packaging-mockup/"
+          },
+          {
+            "language": "vi",
+            "label": "Tiếng Việt",
+            "link_label": "Chính sách quyền riêng tư — Tiếng Việt",
+            "path": "privacy/3d-packaging-mockup/vi/"
+          }
+        ],
+        "terms_path": "terms/3d-packaging-mockup/"
       }
     }
   ]

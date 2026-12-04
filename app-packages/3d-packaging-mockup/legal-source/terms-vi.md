@@ -2,17 +2,17 @@
 
 # Điều khoản sử dụng In Thử
 
-Ngày hiệu lực: [NGAY-HIEU-LUC]
+Ngày hiệu lực: 20-02-2022
 
 ## 1. Chấp nhận điều khoản
 
-Điều khoản này là thoả thuận giữa bạn và [TEN-NGUOI-BAN], địa chỉ [DIA-CHI] (sau đây gọi là "chúng tôi"), về việc sử dụng ứng dụng In Thử (tên trên chợ ứng dụng: "In Thử: Mockup bao bì 3D") trên iPhone, iPad và Android.
+Điều khoản này là thoả thuận giữa bạn và Smart Mobile Solution (SMS) (sau đây gọi là "chúng tôi"), về việc sử dụng ứng dụng In Thử (tên trên chợ ứng dụng: "In Thử: Mockup bao bì 3D") trên iPhone, iPad và Android.
 
-Khi tải về và sử dụng app, bạn đồng ý với điều khoản này và với Chính sách quyền riêng tư tại [URL-CHINH-SACH]. Nếu không đồng ý, xin bạn đừng dùng app.
+Khi tải về và sử dụng app, bạn đồng ý với điều khoản này và với Chính sách quyền riêng tư tại https://smartmobilesolution.github.io/sms-tools/privacy/3d-packaging-mockup/vi/. Nếu không đồng ý, xin bạn đừng dùng app.
 
 Bạn cần từ 18 tuổi trở lên để sử dụng In Thử.
 
-Bản đầy đủ của điều khoản này được đăng tại [URL-DIEU-KHOAN].
+Bản đầy đủ của điều khoản này được đăng tại https://smartmobilesolution.github.io/sms-tools/terms/3d-packaging-mockup/vi/.
 
 ## 2. Mô tả dịch vụ
 
@@ -91,7 +91,7 @@ Mọi dự án, logo, tên shop của bạn chỉ được lưu trên điện th
 
 Nếu bạn xoá app, đổi điện thoại hoặc máy bị mất, hỏng, các dự án đã lưu sẽ mất và chúng tôi không thể khôi phục. Ảnh bạn đã lưu vào thư viện ảnh của máy thì vẫn còn. Nếu dự án quan trọng, hãy xuất ảnh hoặc phiếu đặt in và cất giữ riêng.
 
-Chi tiết về dữ liệu xem tại Chính sách quyền riêng tư: [URL-CHINH-SACH].
+Chi tiết về dữ liệu xem tại Chính sách quyền riêng tư: https://smartmobilesolution.github.io/sms-tools/privacy/3d-packaging-mockup/vi/.
 
 ## 8. Giới hạn trách nhiệm
 
@@ -120,7 +120,7 @@ Chúng tôi có thể ngừng cung cấp app hoặc ngừng phát hành một s�
 
 ## 11. Thay đổi điều khoản
 
-Chúng tôi có thể cập nhật điều khoản này. Bản mới sẽ được đăng tại [URL-DIEU-KHOAN] kèm ngày hiệu lực. Nếu bạn tiếp tục dùng app sau ngày hiệu lực của bản mới, nghĩa là bạn đồng ý với bản mới.
+Chúng tôi có thể cập nhật điều khoản này. Bản mới sẽ được đăng tại https://smartmobilesolution.github.io/sms-tools/terms/3d-packaging-mockup/vi/ kèm ngày hiệu lực. Nếu bạn tiếp tục dùng app sau ngày hiệu lực của bản mới, nghĩa là bạn đồng ý với bản mới.
 
 ## 12. Ngôn ngữ
 
@@ -128,6 +128,5 @@ Chúng tôi có thể cập nhật điều khoản này. Bản mới sẽ đư�
 
 ## 13. Liên hệ
 
-[TEN-NGUOI-BAN]
-Địa chỉ: [DIA-CHI]
-Email: [EMAIL-HO-TRO]
+Smart Mobile Solution (SMS)
+Email: help.mobilesolution@gmail.com
