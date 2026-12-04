@@ -1,31 +1,14 @@
-# {{APP_NAME}} — App Brief
+# {{APP_NAME}} — Website Brief
 
-## Identity
-- App name:
-- Slug: {{APP_SLUG}}
-- Developer / brand: Smart Mobile Solution (SMS)
+## App card
+- App name: {{APP_NAME}}
+- Short name: {{APP_NAME}} (change only when the website should use a shorter name)
 - Category:
 - Platforms: Android / iOS
-- App status: Internal / Testing / Public
-- Target countries or languages:
-- Support email:
+- Short description:
+- Tags: 2–4 concise labels
 
-## Product positioning
-- One-sentence description:
-- User problem:
-- Target audience:
-- Main value proposition:
-- Main differentiator:
+## Detail-page hero
+- Introduction: one short paragraph explaining what users can do with the app.
 
-## Website copy
-- Short description (one or two sentences):
-- Detail-page headline:
-- Detail-page introduction:
-- Keywords or phrases to use:
-- Claims or phrases to avoid:
-
-## Decisions and evidence
-- AGREED:
-- PROPOSED:
-- OPEN:
-- Supporting source documents / screenshots:
+The hero heading uses the app name, and its category/platform label is generated from the fields above. The icon path and default icon alt text come from the standard asset convention. Do not repeat screenshot details, store links, support contacts, internal project status, or design documents here.

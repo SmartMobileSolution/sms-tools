@@ -28,6 +28,25 @@ class SiteBuilderTests(unittest.TestCase):
         self.assertNotRegex("New_App", build_site.SLUG_RE)
         self.assertNotRegex("-new-app", build_site.SLUG_RE)
 
+    def test_website_labels_are_derived_without_duplicate_fields(self):
+        app = {"name": "Sample App", "platforms": ["android", "ios"], "category": "productivity"}
+        self.assertEqual(build_site.app_kicker(app), "ANDROID · IOS · PRODUCTIVITY")
+        self.assertEqual(build_site.app_status_label(app), "ANDROID · IOS")
+        self.assertEqual(build_site.app_icon_alt(app), "Sample App app icon")
+
+    def test_legacy_kicker_and_accessibility_overrides_are_preserved(self):
+        app = {
+            "name": "Sample App",
+            "platforms": ["android"],
+            "category": "utilities",
+            "kicker": "ANDROID · CUSTOM CATEGORY",
+            "status_label": "ANDROID BETA",
+            "icon_alt": "Sample app icon with a shield",
+        }
+        self.assertEqual(build_site.app_kicker(app), "ANDROID · CUSTOM CATEGORY")
+        self.assertEqual(build_site.app_status_label(app), "ANDROID BETA")
+        self.assertEqual(build_site.app_icon_alt(app), "Sample app icon with a shield")
+
 
 if __name__ == "__main__":
     unittest.main()

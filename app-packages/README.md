@@ -1,12 +1,17 @@
-# SMS App Launch Packages
+# SMS App Website Packages
 
-This folder contains the standard source package for each new app submitted to the SMS website workflow.
+This folder contains the concise source package used to prepare each app's public website content.
 
-- Start from the **_template/** folder; do not rename or edit it.
-- Create a package with: **python3 tools/new_app.py --slug your-app-slug --name "Your App Name"**.
-- Fill the Markdown brief files and place the original icon/screenshots in the package assets folder.
-- The website generator reads structured website fields from **assets/data/apps.json**. Markdown files are review/source material; they are not parsed by the website generator.
-- A newly scaffolded app starts as **draft** and does not appear publicly until its manifest entry is reviewed and switched to **public**.
-- Preserve original supplied artwork. Do not overwrite, recompress, recolor or crop source assets.
+- Start from `_template/`; do not rename or edit it.
+- Create a package with: `python3 tools/new_app.py --slug your-app-slug --name "Your App Name"`.
+- Complete only the website-facing content in `APP_BRIEF.md` and `PRODUCT_FEATURES.md`.
+- Complete `PRIVACY_DATA_FLOW.md` with verified facts used for the app's public Privacy Policy.
+- Place the original icon and actual screenshots in the package asset folders.
+- Enter store platforms, exact public listing URLs, screenshot captions/alt text and privacy-page destinations once in `assets/data/apps.json`.
+- The website generator reads structured website fields from `assets/data/apps.json`; Markdown files are source material and are not parsed by the generator.
+- A newly scaffolded app starts as `draft` and does not appear publicly until its manifest entry is reviewed and switched to `public`.
+- Preserve original artwork. Do not overwrite, recompress, recolor or crop source assets.
 
-See **docs/APP_LAUNCH_PIPELINE.md** for the complete workflow.
+The package intentionally excludes internal product planning, design references, package identifiers, billing product IDs and duplicate screenshot inventories unless a specific item must be displayed on the website or accurately described in a legal page.
+
+See `docs/APP_LAUNCH_PIPELINE.md` for the workflow.

@@ -13,7 +13,7 @@ assets/data/apps.json is the canonical structured registry for public website co
 - Store badges and verified external store destinations.
 - Standard template-based app detail pages.
 
-The Markdown documents inside app-packages/<slug>/ are the supporting product/launch source pack for owner and agent review. They are not parsed by the website generator. Confirmed, approved website-ready facts must be transferred into the matching apps.json record before a draft app is published.
+The Markdown files inside app-packages/<slug>/ contain only the source copy and verified privacy facts needed to prepare website content. They are not parsed by the website generator. The manifest is the single structured source for public cards, store badges, screenshot mapping and template detail pages. Do not duplicate manifest data in Markdown files.
 
 Existing bespoke detail pages can be preserved with detail_page.mode set to custom. A new app should normally use detail_page.mode set to template so its detail page is generated from structured manifest data.
 
@@ -29,11 +29,7 @@ This creates:
     ├── README.md
     ├── APP_BRIEF.md
     ├── PRODUCT_FEATURES.md
-    ├── MONETIZATION.md
     ├── PRIVACY_DATA_FLOW.md
-    ├── STORE_INFORMATION.md
-    ├── PRIVACY_POLICY_SOURCE.md
-    ├── TERMS_SOURCE.md
     └── assets/
         ├── icon/
         └── screenshots/
@@ -42,19 +38,16 @@ It also adds a website_visibility: "draft" entry to assets/data/apps.json. Draft
 
 ## 3. Complete the source package
 
-Fill the Markdown files with confirmed information. Distinguish decisions as AGREED, PROPOSED or OPEN. Do not present a planned feature as shipped functionality.
+Prepare only information that will be used by the public website:
 
-### Required before website publication
+- **APP_BRIEF.md:** app name, short name when needed, category, supported platforms, short description, tags and the detail-page hero introduction.
+- **PRODUCT_FEATURES.md:** user-facing feature cards, the steps shown in the website workflow, and the plan cards that the page will actually display.
+- **PRIVACY_DATA_FLOW.md:** verified information handling, permissions, SDKs/services, storage, deletion, analytics, advertising and purchases used to write an accurate Privacy Policy.
+- **Assets:** the original app icon and genuine product screenshots.
 
-- App name, short name, lowercase slug, category/kicker, supported platforms and short description.
-- App icon and approved screenshot assets, with approved captions and alt text.
-- Confirmed features, user workflow, product limitations and supported use cases.
-- Free/Premium rules separated by Android and iOS where they differ; ad requirements, subscription terms and trial availability.
-- Android package ID / iOS Bundle ID and real store listing URLs where public listings exist.
-- Privacy/data-flow inventory, SDKs, permissions, local/server/cloud behavior and deletion/retention facts.
-- Owner-approved Privacy Policy and Terms source where these documents are to be published.
+Enter each store platform and exact public listing URL directly in `assets/data/apps.json`. If a public listing does not exist yet, keep its URL as null; the official badge can still be displayed without a link. Screenshot paths, captions and alt text also belong only in the manifest.
 
-A store URL must be a real listing URL. Leave it null in the manifest until the public listing exists. The official badge can be displayed without a link.
+Do not collect package IDs, billing product IDs, target-country lists, internal app status, design documents or other technical details unless they are actually displayed on the website or are needed to describe a verified privacy practice. Privacy Policy and Terms must be owner-approved before they are published.
 
 ### Asset convention
 
@@ -68,12 +61,12 @@ A store URL must be a real listing URL. Leave it null in the manifest until the 
 
 Edit the draft record in assets/data/apps.json:
 
-1. Set website_visibility to public only after the content is approved.
-2. Fill kicker, short_description, platforms, status_label, tags, icon and icon_alt.
-3. Add only the stores supported by the app. Set url to the exact public listing URL or null; set show_badge according to the desired display.
-4. Add real Privacy Policy and Terms paths only when those pages exist and the owner has approved their content.
-5. Complete the detail_page fields. For a new app, keep mode: template and fill hero, features, workflow, screenshots, plans and optional footer copy.
-6. If the detail page requires a bespoke layout, use mode: custom and create apps/<slug>/index.html manually. The generator will preserve that custom page.
+1. Keep `website_visibility: "draft"` while the page is being prepared; set it to `"public"` only after review.
+2. Fill the app name, short name when needed, category, short description, platforms, tags and icon path.
+3. Add only the store badges for supported platforms and enter the exact public listing URL, or null until it exists.
+4. Add Privacy Policy and Terms paths only for real, owner-approved pages.
+5. For `detail_page.mode: "template"`, enter the hero introduction and the feature, workflow, screenshot and plan content that will actually appear. The hero label is derived from platform + category; title, icon alt text, status label, card style and standard footer copy have defaults. Screenshot path, caption and alt text are managed together in the manifest.
+6. Use `mode: "custom"` only when the page needs a hand-built layout; the generator preserves that custom page.
 
 The example manifest already contains the three current SMS apps as working examples. Their bespoke detail pages are preserved and are not overwritten by the generator.
 
@@ -103,7 +96,7 @@ Before committing:
 
 ## 7. Important boundaries
 
-- The generator does not write Privacy Policy or Terms legal content from an unverified data-flow summary. Those pages must be owner-approved and created separately; the generator only adds their existing links to the Privacy Directory and cards.
+- The generator does not write Privacy Policy or Terms legal content from an unverified data-flow summary. Those pages must be written and owner-approved separately; the generator only adds links to pages that already exist.
 - The generator does not infer store availability or create dummy links.
 - The generator does not convert, compress or overwrite source image files.
 - Existing custom pages (mode: custom) remain hand-maintained. The standard detail template applies to new apps unless a custom design is explicitly required.

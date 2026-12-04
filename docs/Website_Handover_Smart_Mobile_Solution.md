@@ -497,3 +497,18 @@ This preserves static HTML/CSS/JS and GitHub Pages. No frontend framework, packa
 - The repository currently uses GitHub's GitHub-managed `pages build and deployment` workflow for Pages branch publishing. The new quality workflow runs separately; a direct push to `main` can start the default Pages deployment independently of the quality result.
 - No branch-protection / required-status-check setting and no GitHub Pages source setting was changed. To turn the pull-request QA into a mandatory merge gate, the repository owner must require `Site quality checks / validate` under GitHub branch protection.
 - The post-deploy smoke test remains an independent verification of the public result after deployment.
+
+
+## 30. Tinh gọn quy trình thêm ứng dụng — 04/12/2026
+
+Theo quyết định của chủ dự án, bộ App Website Package được tinh gọn để chỉ thu thập thông tin phục vụ trực tiếp các thành phần website. Không yêu cầu tài liệu thiết kế/PRD, tài liệu tham chiếu, thông tin nội bộ không hiển thị hoặc các trường nhập lặp.
+
+- `APP_BRIEF.md` chỉ chứa dữ liệu hiển thị trên App Card và Hero: tên ứng dụng, tên ngắn khi cần, category, nền tảng, mô tả ngắn, tags và lời giới thiệu Hero.
+- `PRODUCT_FEATURES.md` chỉ chứa nội dung Feature Cards, workflow và plan cards thực sự hiển thị trên trang app.
+- `PRIVACY_DATA_FLOW.md` giữ lại các sự thật đã xác minh cần để soạn Privacy Policy chính xác.
+- Loại bỏ các template `MONETIZATION.md`, `STORE_INFORMATION.md`, `PRIVACY_POLICY_SOURCE.md` và `TERMS_SOURCE.md`: nội dung plan được đưa vào Product Features; store URL và screenshot mapping chỉ khai báo trong `assets/data/apps.json`; Privacy Policy/Terms được quản lý tại chính các trang pháp lý.
+- Thư mục screenshots chỉ chứa ảnh thật theo thứ tự tên file. Caption, alt text và đường dẫn ảnh chỉ được khai báo một lần trong manifest.
+- `tools/new_app.py` tạo draft manifest tối giản. Các trường có thể suy ra như icon alt, status label, card style, links và hero eyebrow được generator mặc định; không yêu cầu nhập lại.
+- Mở rộng `tools/build_site.py` để đọc category + platforms và tự tạo kicker, đồng thời vẫn tương thích với các app cũ đang dùng trường `kicker`.
+
+Quyết định này không thay đổi nội dung ba app hiện hữu, các trang custom, các URL công khai, legal pages, giao diện website hoặc cơ chế deploy.

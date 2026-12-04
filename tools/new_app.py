@@ -64,26 +64,19 @@ def main() -> int:
         "website_visibility": "draft",
         "name": name,
         "short_name": name,
-        "kicker": "",
+        "category": "",
         "short_description": "",
         "icon": f"app-packages/{slug}/assets/icon/app-icon.png",
-        "icon_alt": f"{name} app icon",
         "platforms": [],
-        "status_label": "",
-        "card_style": "default",
         "tags": [],
         "stores": [],
-        "links": {"detail": True, "terms_in_apps_directory": False},
-        "privacy": {"description": "", "show_icon": True, "policies": []},
         "detail_page": {
             "mode": "template",
-            "seo_description": "",
-            "hero": {"eyebrow": "", "title": name, "highlight": "", "description": ""},
+            "hero": {"description": ""},
             "features": [],
             "workflow": [],
             "screenshots": [],
-            "plans": [],
-            "footer": {}
+            "plans": []
         }
     }
     manifest.setdefault("apps", []).append(draft)
@@ -91,7 +84,7 @@ def main() -> int:
 
     print(f"Created app package: {package_path.relative_to(ROOT)}")
     print(f"Added draft manifest entry: {slug}")
-    print("Next: complete the Markdown files, add assets, fill the draft entry in assets/data/apps.json, then set website_visibility to 'public' when approved.")
+    print("Next: complete the website copy, add the original icon/screenshots, fill supported platforms and exact store URLs in assets/data/apps.json, then publish only after review.")
     return 0
 
 

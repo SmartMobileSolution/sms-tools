@@ -28,14 +28,19 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["slug", "website_visibility", "name", "short_name", "kicker", "short_description", "icon", "platforms", "stores", "detail_page"],
+        "required": ["slug", "website_visibility", "name", "short_name", "short_description", "icon", "platforms", "stores", "detail_page"],
         "properties": {
           "slug": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
           "website_visibility": {"enum": ["draft", "public"]},
           "name": {"type": "string", "minLength": 1},
           "short_name": {"type": "string", "minLength": 1},
+          "category": {"type": "string", "minLength": 1},
           "kicker": {"type": "string", "minLength": 1},
           "short_description": {"type": "string", "minLength": 1},
+          "tags": {"type": "array", "items": {"type": "string"}},
+          "icon_alt": {"type": "string"},
+          "status_label": {"type": "string"},
+          "card_style": {"enum": ["default", "secondary", "pictarow"]},
           "icon": {"type": "string"},
           "platforms": {"type": "array", "items": {"enum": ["android", "ios"]}, "minItems": 1, "uniqueItems": true},
           "stores": {

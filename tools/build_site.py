@@ -32,6 +32,35 @@ ALLOWED_PLATFORMS = {"android", "ios"}
 ALLOWED_STORES = {"google_play", "app_store"}
 
 
+def app_kicker(app: dict) -> str:
+    """Build the visible kicker from supported platforms and category.
+
+    Legacy app records may keep an explicit 'kicker'; new records can provide
+    only 'category' and 'platforms' to avoid repeating platform labels.
+    """
+    explicit = app.get("kicker")
+    if explicit:
+        return str(explicit)
+    platform_labels = [str(platform).upper() for platform in app.get("platforms", [])]
+    category = str(app.get("category", "")).strip()
+    if category:
+        platform_labels.append(category.upper())
+    return " · ".join(platform_labels)
+
+
+def app_status_label(app: dict) -> str:
+    """Derive the small platform status label unless an explicit override exists."""
+    explicit = app.get("status_label")
+    if explicit:
+        return str(explicit)
+    return " · ".join(str(platform).upper() for platform in app.get("platforms", []))
+
+
+def app_icon_alt(app: dict) -> str:
+    """Use a predictable accessible icon label unless a specific one is supplied."""
+    return str(app.get("icon_alt") or f"{app.get('name', 'App')} app icon")
+
+
 class BuildError(Exception):
     pass
 
@@ -119,16 +148,19 @@ def validate_manifest(data: dict) -> tuple[dict, list[dict]]:
         if visibility == "draft":
             continue
 
-        required = ["name", "short_name", "kicker", "short_description", "platforms", "icon", "icon_alt", "status_label", "card_style", "tags", "stores", "links", "privacy", "detail_page"]
+        required = ["name", "short_name", "short_description", "platforms", "icon", "stores", "detail_page"]
         missing = [key for key in required if key not in app]
         if missing:
             raise BuildError(f"{prefix} is missing: {', '.join(missing)}")
         if not isinstance(app["platforms"], list) or not app["platforms"] or not set(app["platforms"]).issubset(ALLOWED_PLATFORMS):
             raise BuildError(f"{prefix}.platforms must contain android and/or ios")
-        if not isinstance(app["tags"], list) or any(not isinstance(tag, str) or not tag.strip() for tag in app["tags"]):
+        tags = app.get("tags", [])
+        if not isinstance(tags, list) or any(not isinstance(tag, str) or not tag.strip() for tag in tags):
             raise BuildError(f"{prefix}.tags must be an array of non-empty strings")
-        if app["card_style"] not in {"default", "secondary", "pictarow"}:
+        if app.get("card_style", "default") not in {"default", "secondary", "pictarow"}:
             raise BuildError(f"{prefix}.card_style must be default, secondary or pictarow")
+        if not app.get("category") and not app.get("kicker"):
+            raise BuildError(f"{prefix} needs a category for its app label")
         if not (ROOT / app["icon"]).is_file():
             raise BuildError(f"{prefix}.icon does not exist: {app['icon']}")
 
@@ -162,10 +194,10 @@ def validate_manifest(data: dict) -> tuple[dict, list[dict]]:
                 if parsed.scheme != "https" or parsed.netloc.lower() != expected_host:
                     raise BuildError(f"{prefix} has an unexpected {store} URL: {url}")
 
-        links = app["links"]
+        links = app.get("links", {"detail": True})
         if not isinstance(links, dict) or links.get("detail", True) is not True:
             raise BuildError(f"{prefix}.links.detail must be true for a listed app")
-        privacy = app["privacy"]
+        privacy = app.get("privacy", {})
         if not isinstance(privacy, dict):
             raise BuildError(f"{prefix}.privacy must be an object")
         policies = privacy.get("policies", [])
@@ -187,8 +219,10 @@ def validate_manifest(data: dict) -> tuple[dict, list[dict]]:
 def validate_template_detail(app: dict, prefix: str) -> None:
     detail = app["detail_page"]
     hero = detail.get("hero")
-    if not isinstance(hero, dict) or not hero.get("description") or not hero.get("eyebrow"):
-        raise BuildError(f"{prefix}.detail_page.hero needs eyebrow and description")
+    if not isinstance(hero, dict) or not hero.get("description"):
+        raise BuildError(f"{prefix}.detail_page.hero needs a description")
+    if not (hero.get("eyebrow") or app_kicker(app)):
+        raise BuildError(f"{prefix}.detail_page.hero needs a platform/category label")
     for section_name in ("features", "workflow", "screenshots", "plans"):
         value = detail.get(section_name, [])
         if not isinstance(value, list):
@@ -253,9 +287,10 @@ def make_text_link(source_page: str, path: str, label: str) -> str:
 def render_app_card(app: dict, site: dict, page: str) -> str:
     is_home = page == "home"
     article_classes = ["app-card"]
-    if is_home and app["card_style"] in {"secondary", "pictarow"}:
+    card_style = app.get("card_style", "default")
+    if is_home and card_style in {"secondary", "pictarow"}:
         article_classes.append("app-card-secondary")
-    if app["card_style"] == "pictarow":
+    if card_style == "pictarow":
         article_classes.append("pictarow-listing")
     if not is_home:
         article_classes.append("standalone")
@@ -263,7 +298,7 @@ def render_app_card(app: dict, site: dict, page: str) -> str:
     source_page = HOME_PATH if is_home else APPS_PATH
     icon_url = relative_url(source_page, app["icon"])
     heading_tag = "h3" if is_home else "h2"
-    tags = "".join(f"<span>{html(tag)}</span>" for tag in app["tags"])
+    tags = "".join(f"<span>{html(tag)}</span>" for tag in app.get("tags", []))
     links: list[str] = []
     detail_url = f"apps/{app['slug']}/"
     links.append(make_text_link(source_page, detail_url, f"Explore {app['short_name']}"))
@@ -279,27 +314,27 @@ def render_app_card(app: dict, site: dict, page: str) -> str:
     values = {
         "ARTICLE_CLASS": html(" ".join(article_classes)),
         "ICON_URL": html(icon_url),
-        "ICON_ALT": html(app["icon_alt"]),
+        "ICON_ALT": html(app_icon_alt(app)),
         "ICON_CLASS_SUFFIX": " pictarow-listing-icon" if app["card_style"] == "pictarow" else "",
-        "KICKER": html(app["kicker"]),
+        "KICKER": html(app_kicker(app)),
         "HEADING_TAG": heading_tag,
         "APP_NAME": html(app["name"]),
         "DESCRIPTION": html(app["short_description"]),
         "TAGS": tags,
         "LINKS": link_html,
         "BADGES": badges,
-        "STATUS_LABEL": html(app["status_label"]),
+        "STATUS_LABEL": html(app_status_label(app)),
     }
     return fill_template("app-card.html", values)
 
 
 def render_privacy_card(app: dict, site: dict) -> str:
-    privacy = app["privacy"]
+    privacy = app.get("privacy", {})
     source_page = PRIVACY_PATH
     icon_html = ""
     if privacy.get("show_icon", True):
         icon_url = relative_url(source_page, app["icon"])
-        icon_html = f'<img class="app-icon" src="{html(icon_url)}" alt="{html(app["icon_alt"])}">'
+        icon_html = f'<img class="app-icon" src="{html(icon_url)}" alt="{html(app_icon_alt(app))}">'
     languages = "".join(f"<span>{html(policy.get('label', policy.get('language', '')))}</span>" for policy in privacy.get("policies", []))
     links: list[str] = []
     for policy in privacy.get("policies", []):
@@ -311,7 +346,7 @@ def render_privacy_card(app: dict, site: dict) -> str:
     link_html = '<span class="app-link-divider">·</span>'.join(links)
     return fill_template("privacy-card.html", {
         "ICON_HTML": icon_html,
-        "KICKER": html(privacy.get("kicker", app["kicker"])),
+        "KICKER": html(privacy.get("kicker", app_kicker(app))),
         "APP_NAME": html(app["name"]),
         "DESCRIPTION": html(privacy.get("description", app["short_description"])),
         "LANGUAGE_TAGS": languages,
@@ -377,12 +412,12 @@ def render_detail_page(app: dict, site: dict) -> str:
         "PAGE_TITLE": html(detail.get("page_title", app["name"])),
         "SEO_DESCRIPTION": html(detail.get("seo_description", app["short_description"])),
         "APP_CLASS": "generated-app-detail",
-        "HERO_EYEBROW": html(hero["eyebrow"]),
+        "HERO_EYEBROW": html(hero.get("eyebrow") or app_kicker(app)),
         "HERO_TITLE": html(hero.get("title", app["short_name"])),
         "HERO_HIGHLIGHT": highlight,
         "HERO_DESCRIPTION": html(hero["description"]),
         "ICON_URL": html(icon_url),
-        "ICON_ALT": html(app["icon_alt"]),
+        "ICON_ALT": html(app_icon_alt(app)),
         "STORE_BADGES": badges,
         "TAGS": tags,
         **sections,
