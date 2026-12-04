@@ -17,10 +17,15 @@ PAGES = [
     ("/apps/kids-safe/", "Kids Safe"),
     ("/apps/app-locker/", "App Locker"),
     ("/privacy/", "Privacy Policies"),
+    ("/privacy/3d-packaging-mockup/", "In Thử Privacy Policy"),
+    ("/privacy/3d-packaging-mockup/vi/", "Chính sách quyền riêng tư của In Thử"),
+    ("/terms/3d-packaging-mockup/", "In Thử Terms of Use"),
+    ("/terms/3d-packaging-mockup/vi/", "Điều khoản sử dụng In Thử"),
 ]
 ASSETS = [
     ("/assets/images/googleplay-badge.webp", "image/"),
     ("/assets/images/appstore-badge.svg", "image/"),
+    ("/app-packages/3d-packaging-mockup/assets/icon/app-icon.png", "image/"),
 ]
 
 
