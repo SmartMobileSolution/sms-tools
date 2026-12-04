@@ -19,13 +19,28 @@
       "short_description": "Turn table photos into editable spreadsheet data. Review and correct cells, save your tables, and export as XLSX or CSV.",
       "icon": "assets/images/pictarow-icon.webp",
       "icon_alt": "Pictarow app icon",
-      "platforms": ["ios", "android"],
+      "platforms": [
+        "ios",
+        "android"
+      ],
       "status_label": "IOS · ANDROID",
       "card_style": "pictarow",
-      "tags": ["Photo to Table", "Editable Data", "XLSX & CSV"],
+      "tags": [
+        "Photo to Table",
+        "Editable Data",
+        "XLSX & CSV"
+      ],
       "stores": [
-        {"store": "google_play", "show_badge": true, "url": null},
-        {"store": "app_store", "show_badge": true, "url": null}
+        {
+          "store": "google_play",
+          "show_badge": true,
+          "url": null
+        },
+        {
+          "store": "app_store",
+          "show_badge": true,
+          "url": null
+        }
       ],
       "links": {
         "detail": true,
@@ -36,7 +51,12 @@
         "description": "Review the privacy practices for table recognition, local data storage, optional iCloud Sync, analytics and advertising.",
         "show_icon": false,
         "policies": [
-          {"language": "en", "label": "English", "link_label": "Privacy Policy", "path": "privacy/pictarow/"}
+          {
+            "language": "en",
+            "label": "English",
+            "link_label": "Privacy Policy",
+            "path": "privacy/pictarow/"
+          }
         ],
         "terms_path": "terms/pictarow/"
       },
@@ -54,12 +74,22 @@
       "short_description": "Help manage which apps children can access when borrowing a parent's Android phone, with allowed-app lists and time-limited Kids Mode sessions.",
       "icon": "assets/images/kids-safe-icon.svg",
       "icon_alt": "Kids Safe: Parent Control app icon",
-      "platforms": ["android"],
+      "platforms": [
+        "android"
+      ],
       "status_label": "ANDROID",
       "card_style": "default",
-      "tags": ["Kids Mode", "Allowed apps", "Parent PIN"],
+      "tags": [
+        "Kids Mode",
+        "Allowed apps",
+        "Parent PIN"
+      ],
       "stores": [
-        {"store": "google_play", "show_badge": true, "url": "https://play.google.com/store/apps/details?id=org.app.kidsmode"}
+        {
+          "store": "google_play",
+          "show_badge": true,
+          "url": "https://play.google.com/store/apps/details?id=org.app.kidsmode"
+        }
       ],
       "links": {
         "detail": true,
@@ -70,8 +100,18 @@
         "description": "Learn how Kids Safe handles information when parents manage app access during supervised Kids Mode sessions.",
         "show_icon": true,
         "policies": [
-          {"language": "en", "label": "English", "link_label": "Privacy Policy — English", "path": "privacy/kids-safe/"},
-          {"language": "vi", "label": "Tiếng Việt", "link_label": "Chính sách quyền riêng tư — Tiếng Việt", "path": "privacy/kids-safe/vi/"}
+          {
+            "language": "en",
+            "label": "English",
+            "link_label": "Privacy Policy — English",
+            "path": "privacy/kids-safe/"
+          },
+          {
+            "language": "vi",
+            "label": "Tiếng Việt",
+            "link_label": "Chính sách quyền riêng tư — Tiếng Việt",
+            "path": "privacy/kids-safe/vi/"
+          }
         ]
       },
       "detail_page": {
@@ -88,12 +128,22 @@
       "short_description": "Add an extra layer of privacy to the apps you choose to lock, and protect personal photos and videos with App Locker.",
       "icon": "assets/images/app-locker-icon.webp",
       "icon_alt": "App Locker: Lock Apps app icon",
-      "platforms": ["android"],
+      "platforms": [
+        "android"
+      ],
       "status_label": "ANDROID",
       "card_style": "secondary",
-      "tags": ["App Lock", "Photo & Video Protection", "Premium"],
+      "tags": [
+        "App Lock",
+        "Photo & Video Protection",
+        "Premium"
+      ],
       "stores": [
-        {"store": "google_play", "show_badge": true, "url": "https://play.google.com/store/apps/details?id=org.app.secure.locker"}
+        {
+          "store": "google_play",
+          "show_badge": true,
+          "url": "https://play.google.com/store/apps/details?id=org.app.secure.locker"
+        }
       ],
       "links": {
         "detail": true,
@@ -104,11 +154,39 @@
         "description": "Review how App Locker describes the information processed by the app and its third-party advertising SDKs.",
         "show_icon": true,
         "policies": [
-          {"language": "en", "label": "English", "link_label": "Privacy Policy — English", "path": "privacy/app-locker/"}
+          {
+            "language": "en",
+            "label": "English",
+            "link_label": "Privacy Policy — English",
+            "path": "privacy/app-locker/"
+          }
         ]
       },
       "detail_page": {
         "mode": "custom"
+      }
+    },
+    {
+      "slug": "3d-packaging-mockup",
+      "display_order": 900,
+      "website_visibility": "draft",
+      "name": "In Thử: Mockup bao bì 3D",
+      "short_name": "In Thử: Mockup bao bì 3D",
+      "category": "",
+      "short_description": "",
+      "icon": "app-packages/3d-packaging-mockup/assets/icon/app-icon.png",
+      "platforms": [],
+      "tags": [],
+      "stores": [],
+      "detail_page": {
+        "mode": "template",
+        "hero": {
+          "description": ""
+        },
+        "features": [],
+        "workflow": [],
+        "screenshots": [],
+        "plans": []
       }
     }
   ]
