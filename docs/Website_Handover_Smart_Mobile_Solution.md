@@ -512,3 +512,19 @@ Theo quyết định của chủ dự án, bộ App Website Package được tin
 - Mở rộng `tools/build_site.py` để đọc category + platforms và tự tạo kicker, đồng thời vẫn tương thích với các app cũ đang dùng trường `kicker`.
 
 Quyết định này không thay đổi nội dung ba app hiện hữu, các trang custom, các URL công khai, legal pages, giao diện website hoặc cơ chế deploy.
+
+
+## 31. Quy trình tạo Privacy Policy và Terms từ nội dung gốc — 04/12/2026
+
+Theo yêu cầu của chủ dự án, không yêu cầu người dùng điền `PRIVACY_DATA_FLOW.md` hoặc bảng kiểm tra dữ liệu để viết lại nội dung pháp lý.
+
+- Chủ dự án cung cấp nội dung Privacy Policy và/hoặc Terms gốc dưới dạng text hoặc file.
+- Dựng trang HTML theo bố cục, typography, màu sắc, header, footer và điều hướng của các trang Privacy/Terms hiện có.
+- Các section heading, thứ tự và mức độ chi tiết phải lấy từ tài liệu nguồn. Có thể tạo mục lục và anchor link dựa trên chính các heading được cung cấp.
+- Giữ nguyên ngôn ngữ và nội dung nguồn; không tự thêm mục thu thập dữ liệu, SDK, quyền, consent, điều khoản, governing law, ngày hiệu lực, email liên hệ hoặc tuyên bố pháp lý không có trong nguồn.
+- Không tự dịch, diễn giải lại hoặc hợp nhất các điều khoản nếu chủ dự án chưa yêu cầu. Khi thiếu metadata cần cho hiển thị, hỏi chủ dự án hoặc bỏ trường đó; không tự điền.
+- Nếu chủ dự án gửi cả Privacy Policy và Terms, tạo hai trang riêng tại convention hiện có `privacy/<slug>/` và `terms/<slug>/`, sau đó cập nhật manifest và liên kết chéo khi cả hai trang đều tồn tại.
+- Nếu chỉ cung cấp một tài liệu, chỉ tạo trang tương ứng. Không yêu cầu tạo Terms hoặc Privacy Policy còn thiếu để hoàn tất package.
+- Việc định dạng thành trang web không phải là legal review hoặc legal approval; chủ dự án duyệt nội dung cuối trước khi publish.
+
+Template `PRIVACY_DATA_FLOW.md` đã được loại khỏi package scaffold mới. File này không còn là đầu việc onboarding.

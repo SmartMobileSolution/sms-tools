@@ -13,7 +13,7 @@ assets/data/apps.json is the canonical structured registry for public website co
 - Store badges and verified external store destinations.
 - Standard template-based app detail pages.
 
-The Markdown files inside app-packages/<slug>/ contain only the source copy and verified privacy facts needed to prepare website content. They are not parsed by the website generator. The manifest is the single structured source for public cards, store badges, screenshot mapping and template detail pages. Do not duplicate manifest data in Markdown files.
+The Markdown files inside app-packages/<slug>/ contain only website-facing app copy. Privacy Policy and Terms source content is supplied separately by the owner as plain text or a file when those pages are prepared. These source documents are not parsed by the website generator. The manifest is the single structured source for public cards, store badges, screenshot mapping and template detail pages. Do not duplicate manifest data in Markdown files.
 
 Existing bespoke detail pages can be preserved with detail_page.mode set to custom. A new app should normally use detail_page.mode set to template so its detail page is generated from structured manifest data.
 
@@ -29,7 +29,6 @@ This creates:
     ├── README.md
     ├── APP_BRIEF.md
     ├── PRODUCT_FEATURES.md
-    ├── PRIVACY_DATA_FLOW.md
     └── assets/
         ├── icon/
         └── screenshots/
@@ -42,12 +41,12 @@ Prepare only information that will be used by the public website:
 
 - **APP_BRIEF.md:** app name, short name when needed, category, supported platforms, short description, tags and the detail-page hero introduction.
 - **PRODUCT_FEATURES.md:** user-facing feature cards, the steps shown in the website workflow, and the plan cards that the page will actually display.
-- **PRIVACY_DATA_FLOW.md:** verified information handling, permissions, SDKs/services, storage, deletion, analytics, advertising and purchases used to write an accurate Privacy Policy.
 - **Assets:** the original app icon and genuine product screenshots.
+- **Privacy Policy / Terms source:** send the actual approved text as plain text or a file when ready. Do not fill out a separate data-flow questionnaire or create a separate legal-source checklist.
 
 Enter each store platform and exact public listing URL directly in `assets/data/apps.json`. If a public listing does not exist yet, keep its URL as null; the official badge can still be displayed without a link. Screenshot paths, captions and alt text also belong only in the manifest.
 
-Do not collect package IDs, billing product IDs, target-country lists, internal app status, design documents or other technical details unless they are actually displayed on the website or are needed to describe a verified privacy practice. Privacy Policy and Terms must be owner-approved before they are published.
+Do not collect package IDs, billing product IDs, target-country lists, internal app status, design documents or other technical details unless they are actually displayed on the website. The owner supplies the Privacy Policy and Terms wording; the website workflow formats that source content into pages and does not independently write, expand, translate or legally approve it.
 
 ### Asset convention
 
@@ -64,7 +63,7 @@ Edit the draft record in assets/data/apps.json:
 1. Keep `website_visibility: "draft"` while the page is being prepared; set it to `"public"` only after review.
 2. Fill the app name, short name when needed, category, short description, platforms, tags and icon path.
 3. Add only the store badges for supported platforms and enter the exact public listing URL, or null until it exists.
-4. Add Privacy Policy and Terms paths only for real, owner-approved pages.
+4. When Privacy Policy and/or Terms text is ready, send the source as plain text or a file. The page is formatted using the existing SMS legal-page layout; the table of contents and section anchors follow the headings in the supplied source. Do not add policy topics, clauses or legal claims that are absent from the source. Keep the original language and wording unless the owner explicitly requests editing or translation. Add manifest paths only after the actual pages exist.
 5. For `detail_page.mode: "template"`, enter the hero introduction and the feature, workflow, screenshot and plan content that will actually appear. The hero label is derived from platform + category; title, icon alt text, status label, card style and standard footer copy have defaults. Screenshot path, caption and alt text are managed together in the manifest.
 6. Use `mode: "custom"` only when the page needs a hand-built layout; the generator preserves that custom page.
 
@@ -90,13 +89,13 @@ Before committing:
 1. Run python3 tools/build_site.py --check and python3 -m unittest discover -s tests.
 2. Inspect the Home, Apps Directory, Privacy Directory and new detail page at desktop and mobile widths.
 3. Check icon/screenshot sharpness, order, alt text, store destinations and whether a non-public store badge is intentionally unlinked.
-4. Confirm Privacy Policy and Terms claims match the app's actual data practices and owner-approved source documents.
+4. Compare each generated Privacy Policy / Terms page against the exact owner-supplied source. Preserve its headings, order, meaning and level of detail; surface missing or unclear metadata for the owner rather than inventing it.
 5. Review the diff. Preserve existing custom app detail pages and all original assets.
 6. Commit to main only when the owner has assigned the task and the content is approved. Check the GitHub Pages workflow before reporting publication.
 
 ## 7. Important boundaries
 
-- The generator does not write Privacy Policy or Terms legal content from an unverified data-flow summary. Those pages must be written and owner-approved separately; the generator only adds links to pages that already exist.
+- The generator does not write Privacy Policy or Terms legal content. The assistant formats the owner's supplied source text into the existing website page design, preserving the source's headings and content. It may create a contents navigation from those headings, but must not add legal provisions, claims, dates, governing law, contact details, translations or other factual material not present in the source. The owner remains responsible for the legal content and approval.
 - The generator does not infer store availability or create dummy links.
 - The generator does not convert, compress or overwrite source image files.
 - Existing custom pages (mode: custom) remain hand-maintained. The standard detail template applies to new apps unless a custom design is explicitly required.
@@ -156,5 +155,5 @@ The repository's branch-protection / required-status-check settings have intenti
 
 - No frontend framework, Node package manager or third-party Python dependency was added.
 - No GitHub Pages source/configuration, branch-protection rule or repository setting was changed.
-- Legal policy text is not generated or approved by CI.
+- Legal policy wording is supplied by the owner and is not authored, expanded or legally approved by the website generator or CI.
 - External store URLs are structurally checked by the app registry; their availability is not tested over the network.

@@ -11,7 +11,6 @@ This package contains only the source information used to prepare the app's publ
 |---|---|
 | APP_BRIEF.md | App card and detail-page hero |
 | PRODUCT_FEATURES.md | Feature cards, user workflow and any plan cards shown on the page |
-| PRIVACY_DATA_FLOW.md | Verified facts used to prepare the app's Privacy Policy |
 | assets/icon/ | Original app icon |
 | assets/screenshots/ | Actual product screenshots |
 
