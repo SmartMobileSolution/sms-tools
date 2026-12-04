@@ -47,6 +47,37 @@ class SiteBuilderTests(unittest.TestCase):
         self.assertEqual(build_site.app_status_label(app), "ANDROID BETA")
         self.assertEqual(build_site.app_icon_alt(app), "Sample app icon with a shield")
 
+    def test_minimal_template_app_renders_without_redundant_fields(self):
+        site = build_site.read_json(build_site.MANIFEST_PATH)["site"]
+        app = {
+            "slug": "sample-app",
+            "name": "Sample App",
+            "short_name": "Sample App",
+            "category": "utilities",
+            "short_description": "A concise description.",
+            "platforms": ["android"],
+            "icon": "assets/images/kids-safe-icon.svg",
+            "tags": ["Utility"],
+            "stores": [],
+            "detail_page": {
+                "mode": "template",
+                "hero": {"description": "A simple introduction."},
+                "features": [],
+                "workflow": [],
+                "screenshots": [],
+                "plans": [],
+            },
+        }
+        card = build_site.render_app_card(app, site, "home")
+        detail = build_site.render_detail_page(app, site)
+
+        self.assertIn("ANDROID · UTILITIES", card)
+        self.assertIn("Sample App app icon", card)
+        self.assertIn(">ANDROID</div>", card)
+        self.assertIn("ANDROID · UTILITIES", detail)
+        self.assertIn("A simple introduction.", detail)
+
+
 
 if __name__ == "__main__":
     unittest.main()

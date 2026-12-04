@@ -315,7 +315,7 @@ def render_app_card(app: dict, site: dict, page: str) -> str:
         "ARTICLE_CLASS": html(" ".join(article_classes)),
         "ICON_URL": html(icon_url),
         "ICON_ALT": html(app_icon_alt(app)),
-        "ICON_CLASS_SUFFIX": " pictarow-listing-icon" if app["card_style"] == "pictarow" else "",
+        "ICON_CLASS_SUFFIX": " pictarow-listing-icon" if card_style == "pictarow" else "",
         "KICKER": html(app_kicker(app)),
         "HEADING_TAG": heading_tag,
         "APP_NAME": html(app["name"]),
