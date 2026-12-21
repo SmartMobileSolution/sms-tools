@@ -24,6 +24,9 @@ Official static website for **Smart Mobile Solution (SMS)**, hosted with GitHub 
 | App Locker Privacy Policy (English) | `/privacy/app-locker/` |
 | Pictarow Privacy Policy (English) | `/privacy/pictarow/` |
 | Pictarow Terms of Use (English) | `/terms/pictarow/` |
+| Cubosaic detail (generated from `assets/data/apps.json`) | `/apps/cubosaic/` |
+| Cubosaic Privacy Policy (English) | `/privacy/cubosaic/` |
+| Cubosaic Privacy Policy (Vietnamese) | `/privacy/cubosaic/vi/` |
 
 ## Published apps
 
@@ -32,6 +35,7 @@ Official static website for **Smart Mobile Solution (SMS)**, hosted with GitHub 
 | Kids Safe: Parent Control | [Google Play](https://play.google.com/store/apps/details?id=org.app.kidsmode) · package `org.app.kidsmode` | [Kids Safe detail](/apps/kids-safe/) | English and Vietnamese |
 | App Locker: Lock Apps | [Google Play](https://play.google.com/store/apps/details?id=org.app.secure.locker) · package `org.app.secure.locker` | [App Locker detail](/apps/app-locker/) | English only |
 | Pictarow: Photo to Table | App Store listing not added here | [Pictarow detail](/apps/pictarow/) | [Privacy Policy](/privacy/pictarow/) · [Terms of Use](/terms/pictarow/) |
+| Cubosaic: Cube Pattern Puzzle | Not yet published; Google Play badge shown without a link | [Cubosaic detail](/apps/cubosaic/) (template page) | English and Vietnamese |
 
 Google Play URLs were supplied by the site owner. Do not infer or invent additional store links.
 

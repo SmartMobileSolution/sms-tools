@@ -21,11 +21,15 @@ PAGES = [
     ("/privacy/3d-packaging-mockup/vi/", "Chính sách quyền riêng tư của In Thử"),
     ("/terms/3d-packaging-mockup/", "In Thử Terms of Use"),
     ("/terms/3d-packaging-mockup/vi/", "Điều khoản sử dụng In Thử"),
+    ("/apps/cubosaic/", "Cubosaic"),
+    ("/privacy/cubosaic/", "Cubosaic Privacy Policy"),
+    ("/privacy/cubosaic/vi/", "Chính sách quyền riêng tư của Cubosaic"),
 ]
 ASSETS = [
     ("/assets/images/googleplay-badge.webp", "image/"),
     ("/assets/images/appstore-badge.svg", "image/"),
     ("/app-packages/3d-packaging-mockup/assets/icon/app-icon.png", "image/"),
+    ("/assets/images/cubosaic-icon.webp", "image/"),
 ]
 
 
