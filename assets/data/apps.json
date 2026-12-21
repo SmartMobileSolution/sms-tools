@@ -211,6 +211,123 @@
         ],
         "terms_path": "terms/3d-packaging-mockup/"
       }
+    },
+    {
+      "slug": "cubosaic",
+      "display_order": 40,
+      "website_visibility": "public",
+      "name": "Cubosaic: Cube Pattern Puzzle",
+      "short_name": "Cubosaic",
+      "category": "Puzzle game",
+      "short_description": "Turn the layers of a small 3D cube to match a target pattern. 100 calm puzzles in 6 chapters, plus a new puzzle every day. Play offline, no account needed.",
+      "icon": "assets/images/cubosaic-icon.webp",
+      "platforms": [
+        "android"
+      ],
+      "card_style": "default",
+      "tags": [
+        "Puzzle game",
+        "Daily puzzle",
+        "Offline"
+      ],
+      "stores": [
+        {
+          "store": "google_play",
+          "show_badge": true,
+          "url": null
+        }
+      ],
+      "links": {
+        "detail": true,
+        "terms_in_apps_directory": false
+      },
+      "privacy": {
+        "description": "Learn how Cubosaic handles information for ads, usage statistics, crash reports and the optional Cubosaic Pro purchase.",
+        "show_icon": true,
+        "policies": [
+          {
+            "language": "en",
+            "label": "English",
+            "link_label": "Privacy Policy — English",
+            "path": "privacy/cubosaic/"
+          },
+          {
+            "language": "vi",
+            "label": "Tiếng Việt",
+            "link_label": "Chính sách quyền riêng tư — Tiếng Việt",
+            "path": "privacy/cubosaic/vi/"
+          }
+        ]
+      },
+      "detail_page": {
+        "mode": "template",
+        "hero": {
+          "description": "Cubosaic is a calm, clever puzzle game played on a small 3D cube. Each level shows a target pattern. Swipe across the cube to turn one layer at a time and make it match the target before you run out of moves. You never have to solve the whole cube: every level is a short puzzle that takes a few smart turns."
+        },
+        "features": [
+          {
+            "title": "Match the pattern",
+            "description": "Each level gives you a target pattern and a move limit. Turn the layers until the cube matches it."
+          },
+          {
+            "title": "100 levels in 6 chapters",
+            "description": "Start on a small 2x2 cube, move up to 3x3, then unlock the middle layers. Targets grow from one face to stripes, crosses, checkerboards and the whole cube."
+          },
+          {
+            "title": "A new puzzle every day",
+            "description": "Come back for the daily puzzle to earn an extra hint and keep your streak going."
+          },
+          {
+            "title": "Fewer moves, more stars",
+            "description": "Finish a level in fewer moves to earn up to three stars. Every level has a checked shortest solution."
+          },
+          {
+            "title": "Hints and free undo",
+            "description": "Take a hint when you are stuck. Undo gives the move back, so you can try ideas freely."
+          },
+          {
+            "title": "Play your way",
+            "description": "Play offline with no account. A colorblind-friendly palette is built in, and the game is available in 14 languages."
+          }
+        ],
+        "workflow_heading": "Three steps to every solve.",
+        "workflow": [
+          {
+            "title": "Look at the target",
+            "description": "Each level shows the pattern you need to make and how many moves you have."
+          },
+          {
+            "title": "Turn the layers",
+            "description": "Swipe across the cube to turn one layer. Drag outside the cube to look around it."
+          },
+          {
+            "title": "Match it and earn stars",
+            "description": "Match the target within the move limit. Fewer moves earn more stars."
+          }
+        ],
+        "screenshots": [],
+        "plans_heading": "Free to play, with an optional upgrade.",
+        "plans": [
+          {
+            "label": "Free",
+            "title": "Cubosaic",
+            "description": "All levels and the daily puzzle, supported by ads.",
+            "items": [
+              "100 levels and a new puzzle every day",
+              "Watch an optional ad for an extra hint or two extra moves"
+            ]
+          },
+          {
+            "label": "One-time purchase",
+            "title": "Cubosaic Pro",
+            "description": "Pay once in the app to remove interstitial ads.",
+            "items": [
+              "No interstitial ads between levels",
+              "3 extra hints every day"
+            ]
+          }
+        ]
+      }
     }
   ]
 }
