@@ -6,5 +6,6 @@
 .generated-app-detail .generated-plan-card ul{padding-left:20px}
 .generated-app-detail .generated-app-gallery .screenshot-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .generated-app-detail .generated-app-gallery .screenshot-card img{aspect-ratio:auto;object-fit:contain;height:auto;background:#f3f6fa}
+.generated-app-detail .product-hero-art img{border-radius:23%}
 @media(max-width:980px){.generated-app-detail .generated-app-gallery .screenshot-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.generated-app-detail .generated-plan-grid,.generated-app-detail .generated-app-gallery .screenshot-gallery{grid-template-columns:1fr}}
