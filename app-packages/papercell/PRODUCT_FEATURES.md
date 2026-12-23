@@ -26,4 +26,4 @@ Source: the Papercell Microsoft Store listing text (English), December 2026. Use
 | One-time purchase | Papercell Pro | Buy once in the app through the Microsoft Store. No subscription. | No limit on scanned and photo pages; several files at once. |
 
 ## Screenshot assets
-No screenshots yet. Genuine 1600 × 900 window captures exist as the Papercell CI artifact "store-screenshots"; add them to `assets/screenshots/` and list them in `assets/data/apps.json` when they are available here.
+Four genuine 1600 × 900 window captures of the English app, from the Papercell CI run 51369694729 (job "Build and test", Store screenshots step), 23 December 2026: review screen, phone photo in dark theme, data table, start screen. The files in `assets/screenshots/` are the JPEG copies that the CI log carries (the PNG originals are the CI artifact "store-screenshots"); the website uses WebP copies in `assets/images/papercell/screenshots/`. Captions and alt text are in `assets/data/apps.json`.

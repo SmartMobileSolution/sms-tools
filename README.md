@@ -120,6 +120,7 @@ This is a lightweight static website built with HTML, CSS and JavaScript. It has
 - Pictarow icon: `assets/images/pictarow-icon.webp`, a WebP web derivative of the owner-approved 1024×1024 master; the Library master PNG remains the source.
 - App Locker icon: `assets/images/app-locker-icon.webp`, used on Home, Apps, the App Locker detail page, and its Privacy Policy.
 - App Locker screenshots: five optimized WebP files at `assets/images/app-locker/screenshots/screen-01.webp` through `screen-05.webp`; the App Locker detail gallery references these WebP paths. Kids Safe screenshots: six WebP files at `assets/images/kids-safe/screenshots/screen-01.webp` through `screen-06.webp`. The Kids Safe icon remains `assets/images/kids-safe-icon.svg`.
+- Papercell: icon `assets/images/papercell-icon.webp` (512 px WebP from the designer's master `app-packages/papercell/assets/icon/app-icon.png`); four 1600 × 900 window captures in `assets/images/papercell/screenshots/screen-01.webp` … `screen-04.webp`, shown two per row on its detail page (`detail_page.gallery_layout: "wide"`).
 - Search all HTML, CSS, favicon and JavaScript references before renaming or replacing any asset.
 
 ## Local preview

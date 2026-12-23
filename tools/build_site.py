@@ -237,6 +237,8 @@ def validate_template_detail(app: dict, prefix: str) -> None:
         value = detail.get(section_name, [])
         if not isinstance(value, list):
             raise BuildError(f"{prefix}.detail_page.{section_name} must be an array")
+    if detail.get("gallery_layout", "default") not in {"default", "wide"}:
+        raise BuildError(f"{prefix}.detail_page.gallery_layout must be default or wide")
     for screenshot in detail.get("screenshots", []):
         path = screenshot.get("path", "")
         if not path or not (ROOT / path).is_file():
@@ -373,7 +375,8 @@ def render_detail_sections(app: dict, site: dict, source_page: str) -> dict[str,
             width = f' width="{int(item["width"])}"' if item.get("width") else ""
             height = f' height="{int(item["height"])}"' if item.get("height") else ""
             cards.append(f'<figure class="screenshot-card"><img src="{html(src)}"{width}{height} alt="{html(item["alt"])}" loading="lazy" decoding="async"><figcaption>{html(item["caption"])}</figcaption></figure>')
-        sections["GALLERY_SECTION"] = f'''<section class="container product-gallery-section generated-app-gallery" aria-label="{html(app['short_name'])} screenshots"><div class="section-heading"><div><div class="eyebrow">APP PREVIEW</div><h2>A closer look at {html(app['short_name'])}.</h2></div></div><div class="screenshot-gallery">{"".join(cards)}</div></section>'''
+        gallery_class = "generated-app-gallery generated-app-gallery-wide" if detail.get("gallery_layout") == "wide" else "generated-app-gallery"
+        sections["GALLERY_SECTION"] = f'''<section class="container product-gallery-section {gallery_class}" aria-label="{html(app['short_name'])} screenshots"><div class="section-heading"><div><div class="eyebrow">APP PREVIEW</div><h2>A closer look at {html(app['short_name'])}.</h2></div></div><div class="screenshot-gallery">{"".join(cards)}</div></section>'''
 
     features = detail.get("features", [])
     if features:
