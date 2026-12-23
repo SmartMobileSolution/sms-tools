@@ -79,5 +79,39 @@ class SiteBuilderTests(unittest.TestCase):
 
 
 
+    def test_windows_app_with_microsoft_store_badge_renders(self):
+        site = build_site.read_json(build_site.MANIFEST_PATH)["site"]
+        app = {
+            "slug": "sample-windows-app",
+            "name": "Sample Windows App",
+            "short_name": "Sample",
+            "category": "productivity",
+            "short_description": "A concise description.",
+            "platforms": ["windows"],
+            "status_label": "WINDOWS · COMING SOON",
+            "icon": "assets/images/kids-safe-icon.svg",
+            "stores": [{"store": "microsoft_store", "show_badge": True, "url": None}],
+            "detail_page": {"mode": "template", "hero": {"description": "Intro."}},
+        }
+        card = build_site.render_app_card(app, site, "apps")
+        self.assertIn("WINDOWS · PRODUCTIVITY", card)
+        self.assertIn(">WINDOWS · COMING SOON</div>", card)
+        self.assertIn("microsoftstore-badge.svg", card)
+        self.assertIn('class="store-badge store-badge-static" role="img" aria-label="Microsoft Store"', card)
+        linked = dict(app, stores=[{"store": "microsoft_store", "show_badge": True, "url": "https://apps.microsoft.com/detail/9abcdefghijk"}])
+        self.assertIn('aria-label="Get Sample on the Microsoft Store"', build_site.render_app_card(linked, site, "apps"))
+
+    def test_microsoft_store_needs_windows_platform_and_its_own_host(self):
+        data = build_site.read_json(build_site.MANIFEST_PATH)
+        app = next(item for item in data["apps"] if item["slug"] == "papercell")
+        app["platforms"] = ["android"]
+        with self.assertRaises(build_site.BuildError):
+            build_site.validate_manifest(data)
+        app["platforms"] = ["windows"]
+        app["stores"] = [{"store": "microsoft_store", "show_badge": True, "url": "https://example.com/papercell"}]
+        with self.assertRaises(build_site.BuildError):
+            build_site.validate_manifest(data)
+
+
 if __name__ == "__main__":
     unittest.main()

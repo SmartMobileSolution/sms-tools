@@ -14,10 +14,11 @@
         "support_email": {"type": "string", "format": "email"},
         "store_badges": {
           "type": "object",
-          "required": ["google_play", "app_store"],
+          "required": ["google_play", "app_store", "microsoft_store"],
           "properties": {
             "google_play": {"type": "string"},
-            "app_store": {"type": "string"}
+            "app_store": {"type": "string"},
+            "microsoft_store": {"type": "string"}
           },
           "additionalProperties": false
         }
@@ -42,14 +43,14 @@
           "status_label": {"type": "string"},
           "card_style": {"enum": ["default", "secondary", "pictarow"]},
           "icon": {"type": "string"},
-          "platforms": {"type": "array", "items": {"enum": ["android", "ios"]}, "minItems": 1, "uniqueItems": true},
+          "platforms": {"type": "array", "items": {"enum": ["android", "ios", "windows"]}, "minItems": 1, "uniqueItems": true},
           "stores": {
             "type": "array",
             "items": {
               "type": "object",
               "required": ["store", "show_badge", "url"],
               "properties": {
-                "store": {"enum": ["google_play", "app_store"]},
+                "store": {"enum": ["google_play", "app_store", "microsoft_store"]},
                 "show_badge": {"type": "boolean"},
                 "url": {"type": ["string", "null"], "format": "uri"}
               },

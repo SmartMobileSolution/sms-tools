@@ -113,6 +113,7 @@
 .store-badge-image{display:block;max-width:none}
 .store-badge-google{width:160px;height:48px;object-fit:cover;object-position:center}
 .store-badge-appstore{width:144px;height:48px;object-fit:contain}
+.store-badge-microsoft{width:176px;height:48px;object-fit:contain}
 .store-badge-link{transition:transform .18s ease,filter .18s ease}
 .store-badge-link:hover{transform:translateY(-1px);filter:brightness(1.05)}
 .store-badge-link:focus-visible{outline:3px solid rgba(40,100,232,.35);outline-offset:3px}
@@ -122,7 +123,7 @@
 .pictarow-store-pricing>div{display:flex;flex-direction:column;gap:5px;padding:13px 14px;border:1px solid #d7e1f6;border-radius:12px;background:rgba(255,255,255,.78)}
 .pictarow-store-pricing strong{font:800 12px Manrope,sans-serif;color:#182230}
 .pictarow-store-pricing span{font-size:11px;line-height:1.45;color:#647184}
-@media(max-width:760px){.pictarow-store-pricing{grid-template-columns:1fr}.store-badge-google{width:148px;height:44px}.store-badge-appstore{width:132px;height:44px}}
+@media(max-width:760px){.pictarow-store-pricing{grid-template-columns:1fr}.store-badge-google{width:148px;height:44px}.store-badge-appstore{width:132px;height:44px}.store-badge-microsoft{width:161px;height:44px}}
 
 
 
