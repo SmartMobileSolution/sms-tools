@@ -24,12 +24,17 @@ PAGES = [
     ("/apps/cubosaic/", "Cubosaic"),
     ("/privacy/cubosaic/", "Cubosaic Privacy Policy"),
     ("/privacy/cubosaic/vi/", "Chính sách quyền riêng tư của Cubosaic"),
+    ("/apps/papercell/", "Papercell"),
+    ("/privacy/papercell/", "Papercell privacy policy"),
+    ("/privacy/papercell/vi/", "Chính sách quyền riêng tư của Papercell"),
 ]
 ASSETS = [
     ("/assets/images/googleplay-badge.webp", "image/"),
     ("/assets/images/appstore-badge.svg", "image/"),
     ("/app-packages/3d-packaging-mockup/assets/icon/app-icon.png", "image/"),
     ("/assets/images/cubosaic-icon.webp", "image/"),
+    ("/assets/images/microsoftstore-badge.svg", "image/"),
+    ("/assets/images/papercell-icon.webp", "image/"),
 ]
 
 

@@ -27,6 +27,9 @@ Official static website for **Smart Mobile Solution (SMS)**, hosted with GitHub 
 | Cubosaic detail (generated from `assets/data/apps.json`) | `/apps/cubosaic/` |
 | Cubosaic Privacy Policy (English) | `/privacy/cubosaic/` |
 | Cubosaic Privacy Policy (Vietnamese) | `/privacy/cubosaic/vi/` |
+| Papercell detail (generated from `assets/data/apps.json`) | `/apps/papercell/` |
+| Papercell Privacy Policy (English) | `/privacy/papercell/` |
+| Papercell Privacy Policy (Vietnamese) | `/privacy/papercell/vi/` |
 
 ## Published apps
 
@@ -36,6 +39,7 @@ Official static website for **Smart Mobile Solution (SMS)**, hosted with GitHub 
 | App Locker: Lock Apps | [Google Play](https://play.google.com/store/apps/details?id=org.app.secure.locker) · package `org.app.secure.locker` | [App Locker detail](/apps/app-locker/) | English only |
 | Pictarow: Photo to Table | App Store listing not added here | [Pictarow detail](/apps/pictarow/) | [Privacy Policy](/privacy/pictarow/) · [Terms of Use](/terms/pictarow/) |
 | Cubosaic: Cube Pattern Puzzle | Not yet published; Google Play badge shown without a link | [Cubosaic detail](/apps/cubosaic/) (template page) | English and Vietnamese |
+| Papercell (Windows) | Not yet on the Microsoft Store; Microsoft Store badge shown without a link and a "Coming soon" status | [Papercell detail](/apps/papercell/) (template page) | English and Vietnamese |
 
 Google Play URLs were supplied by the site owner. Do not infer or invent additional store links.
 
@@ -168,6 +172,7 @@ This repository and these notes cover the **SMS website only**. They do not tran
 
 - Google Play: `assets/images/googleplay-badge.webp` (owner-committed WebP).
 - App Store: `assets/images/appstore-badge.svg` (owner-committed SVG).
+- Microsoft Store: `assets/images/microsoftstore-badge.svg`, the official English "dark" badge (for light backgrounds) copied unchanged from Microsoft's badge repository `microsoft/app-store-badge` (`src/images/en-us dark.svg`, the same artwork the Microsoft Store badge generator serves). Microsoft asks that the badge is not altered (color, text or elements). Store links for Windows apps use `apps.microsoft.com`.
 - The original badge files are used directly and are not redrawn or modified.
 - Pictarow displays both badges without links while its public store URLs are not yet available. Kids Safe and App Locker display the Google Play badge only, linked to their verified Android listings.
 

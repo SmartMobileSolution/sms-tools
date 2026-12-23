@@ -4,7 +4,7 @@
 - App name: {{APP_NAME}}
 - Short name: {{APP_NAME}} (change only when the website should use a shorter name)
 - Category:
-- Platforms: Android / iOS
+- Platforms: Android / iOS / Windows
 - Short description:
 - Tags: 2–4 concise labels
 

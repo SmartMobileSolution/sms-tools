@@ -5,7 +5,8 @@
     "support_email": "help.mobilesolution@gmail.com",
     "store_badges": {
       "google_play": "assets/images/googleplay-badge.webp",
-      "app_store": "assets/images/appstore-badge.svg"
+      "app_store": "assets/images/appstore-badge.svg",
+      "microsoft_store": "assets/images/microsoftstore-badge.svg"
     }
   },
   "apps": [
@@ -324,6 +325,126 @@
             "items": [
               "No interstitial ads between levels",
               "3 extra hints every day"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "papercell",
+      "display_order": 50,
+      "website_visibility": "public",
+      "name": "Papercell",
+      "short_name": "Papercell",
+      "category": "Productivity",
+      "short_description": "Turn invoices and data tables into Excel on your PC. Papercell reads text PDFs, scans and phone photos, checks every line's numbers and marks in yellow the rows to review. Your files never leave your PC.",
+      "icon": "assets/images/papercell-icon.webp",
+      "platforms": [
+        "windows"
+      ],
+      "status_label": "WINDOWS · COMING SOON",
+      "card_style": "default",
+      "tags": [
+        "Invoice to Excel",
+        "Table to Excel",
+        "Works offline"
+      ],
+      "stores": [
+        {
+          "store": "microsoft_store",
+          "show_badge": true,
+          "url": null
+        }
+      ],
+      "links": {
+        "detail": true,
+        "terms_in_apps_directory": false
+      },
+      "privacy": {
+        "description": "Learn how Papercell reads your invoices and tables on your PC without uploading them, and how Papercell Pro is bought through the Microsoft Store.",
+        "show_icon": true,
+        "policies": [
+          {
+            "language": "en",
+            "label": "English",
+            "link_label": "Privacy Policy — English",
+            "path": "privacy/papercell/"
+          },
+          {
+            "language": "vi",
+            "label": "Tiếng Việt",
+            "link_label": "Chính sách quyền riêng tư — Tiếng Việt",
+            "path": "privacy/papercell/vi/"
+          }
+        ]
+      },
+      "detail_page": {
+        "mode": "template",
+        "hero": {
+          "eyebrow": "WINDOWS · PRODUCTIVITY · COMING SOON TO THE MICROSOFT STORE",
+          "description": "Papercell turns invoices and data tables into clean Excel and CSV files, right on your Windows PC. Open a text PDF, a scanned PDF or a phone photo. Papercell finds the table, reads each row and checks the numbers for you, so you check a few rows instead of retyping the whole document."
+        },
+        "features": [
+          {
+            "title": "PDFs, scans and photos",
+            "description": "Open a text PDF, a scanned PDF or a JPG or PNG photo of an invoice or data table. Papercell finds the table and reads each row."
+          },
+          {
+            "title": "Numbers checked for you",
+            "description": "Papercell checks quantity × unit price against each line amount, and the lines added up against the invoice total."
+          },
+          {
+            "title": "Yellow rows to review",
+            "description": "Rows that don't match are marked in yellow. Select one to see it on the page next to the figures, fix it in place, and Papercell checks it again as soon as you save."
+          },
+          {
+            "title": "Excel and CSV export",
+            "description": "Export to Excel (.xlsx) or CSV. Choose what each column holds and remember the layout for next time."
+          },
+          {
+            "title": "United States and Vietnam",
+            "description": "Reads invoices and tables from the United States and Vietnam, including Vietnamese text and number formats such as 1.234.567,00. More countries will follow."
+          },
+          {
+            "title": "Stays on your PC",
+            "description": "Files are read on your PC and never uploaded. No account, and it works offline. English and Vietnamese, with light and dark themes that follow Windows."
+          }
+        ],
+        "workflow_heading": "From paper to spreadsheet in three steps.",
+        "workflow": [
+          {
+            "title": "Open a document",
+            "description": "Open a text PDF, a scanned PDF or a phone photo of an invoice or data table."
+          },
+          {
+            "title": "Check the yellow rows",
+            "description": "Papercell reads every row and checks the numbers. Review and fix only the rows marked in yellow."
+          },
+          {
+            "title": "Export to Excel",
+            "description": "Save the result as an Excel (.xlsx) or CSV file wherever you choose."
+          }
+        ],
+        "screenshots": [],
+        "plans_heading": "Free to download, with an optional upgrade.",
+        "plans": [
+          {
+            "label": "Free",
+            "title": "Papercell",
+            "description": "Free download from the Microsoft Store.",
+            "items": [
+              "Text PDFs: no limit",
+              "10 scanned or photo pages in total",
+              "One file at a time"
+            ]
+          },
+          {
+            "label": "One-time purchase",
+            "title": "Papercell Pro",
+            "description": "Buy once in the app through the Microsoft Store. No subscription.",
+            "items": [
+              "No limit on scanned and photo pages",
+              "Several files at once"
             ]
           }
         ]

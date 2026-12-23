@@ -28,8 +28,18 @@ MARKERS = {
     PRIVACY_PATH: ("<!-- BEGIN GENERATED PRIVACY CARDS -->", "<!-- END GENERATED PRIVACY CARDS -->"),
 }
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-ALLOWED_PLATFORMS = {"android", "ios"}
-ALLOWED_STORES = {"google_play", "app_store"}
+ALLOWED_PLATFORMS = {"android", "ios", "windows"}
+ALLOWED_STORES = {"google_play", "app_store", "microsoft_store"}
+# Each store button belongs to one platform and links only to that store's own host.
+STORE_PLATFORMS = {"google_play": "android", "app_store": "ios", "microsoft_store": "windows"}
+STORE_HOSTS = {"google_play": "play.google.com", "app_store": "apps.apple.com", "microsoft_store": "apps.microsoft.com"}
+# Official badge artwork: accessible text, display width at 48px height, CSS class and store name.
+STORE_BADGES = {
+    "google_play": ("Get it on Google Play", 160, "store-badge-google", "Google Play"),
+    "app_store": ("Download on the App Store", 144, "store-badge-appstore", "the App Store"),
+    "microsoft_store": ("Get it from Microsoft", 176, "store-badge-microsoft", "the Microsoft Store"),
+}
+STATIC_BADGE_LABELS = {"google_play": "Google Play", "app_store": "App Store", "microsoft_store": "Microsoft Store"}
 
 
 def app_kicker(app: dict) -> str:
@@ -122,7 +132,7 @@ def validate_manifest(data: dict) -> tuple[dict, list[dict]]:
         raise BuildError("Manifest is missing the 'site' object")
     badge_assets = site.get("store_badges", {})
     if set(badge_assets) != ALLOWED_STORES:
-        raise BuildError("site.store_badges must define google_play and app_store")
+        raise BuildError("site.store_badges must define google_play, app_store and microsoft_store")
     for store, path in badge_assets.items():
         if not isinstance(path, str) or not (ROOT / path).is_file():
             raise BuildError(f"Store badge asset for {store} does not exist: {path}")
@@ -153,7 +163,7 @@ def validate_manifest(data: dict) -> tuple[dict, list[dict]]:
         if missing:
             raise BuildError(f"{prefix} is missing: {', '.join(missing)}")
         if not isinstance(app["platforms"], list) or not app["platforms"] or not set(app["platforms"]).issubset(ALLOWED_PLATFORMS):
-            raise BuildError(f"{prefix}.platforms must contain android and/or ios")
+            raise BuildError(f"{prefix}.platforms must contain android, ios and/or windows")
         tags = app.get("tags", [])
         if not isinstance(tags, list) or any(not isinstance(tag, str) or not tag.strip() for tag in tags):
             raise BuildError(f"{prefix}.tags must be an array of non-empty strings")
@@ -182,7 +192,7 @@ def validate_manifest(data: dict) -> tuple[dict, list[dict]]:
             if store not in ALLOWED_STORES or store in store_seen:
                 raise BuildError(f"{prefix}.stores contains an invalid or duplicate store: {store}")
             store_seen.add(store)
-            expected_platform = "android" if store == "google_play" else "ios"
+            expected_platform = STORE_PLATFORMS[store]
             if expected_platform not in app["platforms"]:
                 raise BuildError(f"{prefix} advertises {store} but does not list {expected_platform}")
             if item.get("show_badge", True) and store not in badge_assets:
@@ -190,7 +200,7 @@ def validate_manifest(data: dict) -> tuple[dict, list[dict]]:
             url = item.get("url")
             if url:
                 parsed = urlparse(url)
-                expected_host = "play.google.com" if store == "google_play" else "apps.apple.com"
+                expected_host = STORE_HOSTS[store]
                 if parsed.scheme != "https" or parsed.netloc.lower() != expected_host:
                     raise BuildError(f"{prefix} has an unexpected {store} URL: {url}")
 
@@ -261,17 +271,14 @@ def load_badges(site: dict, app: dict, source_page: str) -> str:
             continue
         store = item["store"]
         asset = relative_url(source_page, site["store_badges"][store])
-        if store == "google_play":
-            alt, width, css = "Get it on Google Play", 160, "store-badge-google"
-        else:
-            alt, width, css = "Download on the App Store", 144, "store-badge-appstore"
+        alt, width, css, store_name = STORE_BADGES[store]
         image = f'<img class="store-badge-image {css}" src="{html(asset)}" width="{width}" height="48" alt="{html(alt)}" decoding="async">'
         url = item.get("url")
         if url:
-            label = f"Get {app['short_name']} on {'Google Play' if store == 'google_play' else 'the App Store'}"
+            label = f"Get {app['short_name']} on {store_name}"
             blocks.append(f'<a class="store-badge store-badge-link" href="{html(url)}" target="_blank" rel="noopener noreferrer" aria-label="{html(label)}">{image}</a>')
         else:
-            label = "Google Play" if store == "google_play" else "App Store"
+            label = STATIC_BADGE_LABELS[store]
             static_image = image.replace(f' alt="{html(alt)}"', ' alt=""')
             blocks.append(f'<span class="store-badge store-badge-static" role="img" aria-label="{label}">{static_image}</span>')
     if not blocks:
