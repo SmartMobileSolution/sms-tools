@@ -30,6 +30,9 @@ Official static website for **Smart Mobile Solution (SMS)**, hosted with GitHub 
 | Papercell detail (generated from `assets/data/apps.json`) | `/apps/papercell/` |
 | Papercell Privacy Policy (English) | `/privacy/papercell/` |
 | Papercell Privacy Policy (Vietnamese) | `/privacy/papercell/vi/` |
+| Capobara detail (generated from `assets/data/apps.json`) | `/apps/capobara/` |
+| Capobara Privacy Policy (English) | `/privacy/capobara/` |
+| Capobara Terms of Use (English) | `/terms/capobara/` |
 
 ## Published apps
 
@@ -40,6 +43,7 @@ Official static website for **Smart Mobile Solution (SMS)**, hosted with GitHub 
 | Pictarow: Photo to Table | App Store listing not added here | [Pictarow detail](/apps/pictarow/) | [Privacy Policy](/privacy/pictarow/) · [Terms of Use](/terms/pictarow/) |
 | Cubosaic: Cube Pattern Puzzle | Not yet published; Google Play badge shown without a link | [Cubosaic detail](/apps/cubosaic/) (template page) | English and Vietnamese |
 | Papercell (Windows) | Not yet on the Microsoft Store; Microsoft Store badge shown without a link and a "Coming soon" status | [Papercell detail](/apps/papercell/) (template page) | English and Vietnamese |
+| Capobara: Guitar Chords & Tabs | Not yet published; Google Play badge shown without a link | [Capobara detail](/apps/capobara/) (template page) | [Privacy Policy](/privacy/capobara/) · [Terms of Use](/terms/capobara/) (English only) |
 
 Google Play URLs were supplied by the site owner. Do not infer or invent additional store links.
 
@@ -117,6 +121,7 @@ This is a lightweight static website built with HTML, CSS and JavaScript. It has
 
 - Company logo: `assets/images/company-logo.png`. This is the site owner's original PNG. Use it as-is; do not redraw, crop, recolor, recompress, or convert it. Adjust display size with CSS only.
 - Kids Safe icon: `assets/images/kids-safe-icon.svg`. It is used unchanged on the Kids Safe detail page.
+- Capobara: icon `assets/images/capobara-icon.webp` (512 px WebP from the 1024 px master `app-packages/capobara/assets/icon/app-icon.png`); eight 810 × 1440 WebP store images in `assets/images/capobara/screenshots/`, originals in `app-packages/capobara/assets/screenshots/`. Generated galleries with seven or more pictures show four per row, and two per row on phones.
 - Pictarow icon: `assets/images/pictarow-icon.webp`, a WebP web derivative of the owner-approved 1024×1024 master; the Library master PNG remains the source.
 - App Locker icon: `assets/images/app-locker-icon.webp`, used on Home, Apps, the App Locker detail page, and its Privacy Policy.
 - App Locker screenshots: five optimized WebP files at `assets/images/app-locker/screenshots/screen-01.webp` through `screen-05.webp`; the App Locker detail gallery references these WebP paths. Kids Safe screenshots: six WebP files at `assets/images/kids-safe/screenshots/screen-01.webp` through `screen-06.webp`. The Kids Safe icon remains `assets/images/kids-safe-icon.svg`.

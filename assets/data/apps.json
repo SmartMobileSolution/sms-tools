@@ -449,6 +449,191 @@
           }
         ]
       }
+    },
+    {
+      "slug": "capobara",
+      "display_order": 60,
+      "website_visibility": "public",
+      "name": "Capobara: Guitar Chords & Tabs",
+      "short_name": "Capobara",
+      "category": "Music",
+      "short_description": "Play along with guitar chords and tabs. Auto-scroll, tuner, loop, metronome.",
+      "icon": "assets/images/capobara-icon.webp",
+      "platforms": [
+        "android"
+      ],
+      "card_style": "default",
+      "tags": [
+        "Guitar chords",
+        "Guitar tabs",
+        "Tuner & metronome"
+      ],
+      "stores": [
+        {
+          "store": "google_play",
+          "show_badge": true,
+          "url": null
+        }
+      ],
+      "links": {
+        "detail": true,
+        "terms_in_apps_directory": true
+      },
+      "privacy": {
+        "description": "Learn what stays on your device, how the tuner uses the microphone, and what the Google services in Capobara can collect.",
+        "show_icon": true,
+        "policies": [
+          {
+            "language": "en",
+            "label": "English",
+            "link_label": "Privacy Policy — English",
+            "path": "privacy/capobara/"
+          }
+        ],
+        "terms_path": "terms/capobara/"
+      },
+      "detail_page": {
+        "mode": "template",
+        "hero": {
+          "description": "Open a song, tap Play and keep both hands on the guitar. Capobara scrolls the lyrics and chords for you, plays guitar tabs with a moving cursor, and keeps a tuner and metronome close by."
+        },
+        "features": [
+          {
+            "title": "Chords that scroll with you",
+            "description": "Auto-scroll at the speed you choose, with chord diagrams for the song at the top of the page. Make the text larger so you can read it from a music stand."
+          },
+          {
+            "title": "A key that fits your voice",
+            "description": "Change the key of a chord song, go back to the original in one tap, and add a capo reminder. Guitar Pro files play in their original key."
+          },
+          {
+            "title": "Guitar tabs you can hear",
+            "description": "Open your Guitar Pro files (gp3, gp4, gp5, gpx and gp) and follow the note being played, bar by bar. Turn the phone sideways to see wider tabs."
+          },
+          {
+            "title": "Practice the hard bars",
+            "description": "Slow the tempo down without changing the pitch, loop the bars you want to practice, mute any track, and show staff notation above the tab."
+          },
+          {
+            "title": "Your own songbook",
+            "description": "Paste chords and lyrics you copied, choose a text or Guitar Pro file, or share one to Capobara from another app. Find songs by title or artist, and keep your favorites together."
+          },
+          {
+            "title": "Songs to start with",
+            "description": "Explore has traditional songs, hymns, Christmas carols and classical guitar pieces. Save one and it stays in your library."
+          },
+          {
+            "title": "Tuner, metronome and chord library",
+            "description": "Tune in standard or Drop D, keep time with tap tempo and four time signatures, and see and hear several shapes for most chords. Tuner sound is never saved."
+          },
+          {
+            "title": "Offline, with backup",
+            "description": "Your library works offline. Back up your songs to a file and restore them on a new phone."
+          },
+          {
+            "title": "Easy on your eyes",
+            "description": "Light and dark themes, large text support and left-handed chord diagrams."
+          }
+        ],
+        "workflow_heading": "Pick a song. Just play.",
+        "workflow": [
+          {
+            "title": "Pick a song",
+            "description": "Save one from Explore, paste chords and lyrics you copied, or choose a text or Guitar Pro file."
+          },
+          {
+            "title": "Set it up for you",
+            "description": "Choose the scroll speed and key of a chord song, or the tempo, loop and tracks of a guitar tab."
+          },
+          {
+            "title": "Tap Play",
+            "description": "Keep both hands on the guitar while the lyrics and chords scroll, or the cursor follows the tab."
+          }
+        ],
+        "screenshots": [
+          {
+            "path": "assets/images/capobara/screenshots/screen-01.webp",
+            "width": 810,
+            "height": 1440,
+            "caption": "Lyrics and chords scroll at the speed you choose.",
+            "alt": "Capobara playing the traditional hymn Amazing Grace: chord diagrams for G, C, D7 and Em at the top and the current line highlighted, under the words Hands stay on the guitar"
+          },
+          {
+            "path": "assets/images/capobara/screenshots/screen-02.webp",
+            "width": 810,
+            "height": 1440,
+            "caption": "The cursor follows the tab, bar by bar.",
+            "alt": "Capobara tab player showing a classical guitar piece by Mauro Giuliani with a cursor on the note being played, under the words See the note you are on"
+          },
+          {
+            "path": "assets/images/capobara/screenshots/screen-03.webp",
+            "width": 810,
+            "height": 1440,
+            "caption": "Change the key of a chord song, and reset it in one tap.",
+            "alt": "Capobara chord song moved up two steps to the key of A, with speed, play and key controls at the bottom, under the words Find a key that fits your voice"
+          },
+          {
+            "path": "assets/images/capobara/screenshots/screen-04.webp",
+            "width": 810,
+            "height": 1440,
+            "caption": "Choose a text or Guitar Pro file, or paste what you copied.",
+            "alt": "Capobara library with the Add song panel open, offering Choose file and Paste text, under the words Bring your own songs"
+          },
+          {
+            "path": "assets/images/capobara/screenshots/screen-05.webp",
+            "width": 810,
+            "height": 1440,
+            "caption": "See several shapes for most chords, and hear each one.",
+            "alt": "Capobara chord library showing the first of four shapes for C major with a Play sound button, under the words More than one way to play a chord"
+          },
+          {
+            "path": "assets/images/capobara/screenshots/screen-06.webp",
+            "width": 810,
+            "height": 1440,
+            "caption": "A tuner and a metronome are built in.",
+            "alt": "Capobara tuner listening for a string in standard tuning, next to the metronome at 100 beats per minute in 4/4, under the words Get in tune, stay in time"
+          },
+          {
+            "path": "assets/images/capobara/screenshots/screen-07.webp",
+            "width": 810,
+            "height": 1440,
+            "caption": "Loop the bars you want to practice in a wider view.",
+            "alt": "Capobara in landscape: a guitar tab looping bars 1 to 2, and a chord song with its diagrams at the side, under the words Turn the phone for wider tabs"
+          },
+          {
+            "path": "assets/images/capobara/screenshots/screen-08.webp",
+            "width": 810,
+            "height": 1440,
+            "caption": "Dark theme for playing in the evening.",
+            "alt": "Capobara in the dark theme showing chords and lyrics of the traditional song Auld Lang Syne, under the words Soft on the eyes at night"
+          }
+        ],
+        "plans_heading": "Free, with an optional Pro plan.",
+        "plans": [
+          {
+            "label": "Free",
+            "title": "Capobara",
+            "description": "The practice tools are free.",
+            "items": [
+              "Auto-scroll and key change",
+              "Tempo, loop and tracks",
+              "Tuner, metronome and chord library"
+            ]
+          },
+          {
+            "label": "Optional subscription",
+            "title": "Capobara Pro",
+            "description": "A monthly or yearly subscription through Google Play. The app shows the price before you buy.",
+            "items": [
+              "PDF export",
+              "Extra sheet themes"
+            ]
+          }
+        ],
+        "footer": {
+          "description": "Capobara is a player and songbook. It has no lessons. Guitar Pro is a trademark of its owner. Capobara is not affiliated with or endorsed by them."
+        }
+      }
     }
   ]
 }
