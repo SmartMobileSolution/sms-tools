@@ -425,7 +425,37 @@
             "description": "Save the result as an Excel (.xlsx) or CSV file wherever you choose."
           }
         ],
-        "screenshots": [],
+        "gallery_layout": "wide",
+        "screenshots": [
+          {
+            "path": "assets/images/papercell/screenshots/screen-01.webp",
+            "width": 1600,
+            "height": 900,
+            "caption": "Every line is checked, and the row whose numbers don't add up is marked in yellow.",
+            "alt": "Papercell review screen for a US invoice: nine item rows with green check marks and one row marked yellow because quantity times unit price does not equal the amount, with the invoice page shown on the left"
+          },
+          {
+            "path": "assets/images/papercell/screenshots/screen-02.webp",
+            "width": 1600,
+            "height": 900,
+            "caption": "Phone photos and scans are read too, right on your PC. Dark theme shown.",
+            "alt": "Papercell in dark theme reading a phone photo of the same invoice, with the row to review marked on the photo and in the table"
+          },
+          {
+            "path": "assets/images/papercell/screenshots/screen-03.webp",
+            "width": 1600,
+            "height": 900,
+            "caption": "Data tables work too: each row and the total row are checked before you export.",
+            "alt": "Papercell reading a sales-by-region data table with quarterly columns, every row and the total row marked as matching the checks"
+          },
+          {
+            "path": "assets/images/papercell/screenshots/screen-04.webp",
+            "width": 1600,
+            "height": 900,
+            "caption": "Drop a text PDF, scanned PDF or photo. Files are read on this PC and never sent anywhere.",
+            "alt": "Papercell start screen with a drop area for files, a Choose a file button and the free version's page allowance"
+          }
+        ],
         "plans_heading": "Free to download, with an optional upgrade.",
         "plans": [
           {

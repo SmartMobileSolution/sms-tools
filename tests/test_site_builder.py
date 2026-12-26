@@ -113,5 +113,15 @@ class SiteBuilderTests(unittest.TestCase):
             build_site.validate_manifest(data)
 
 
+    def test_wide_gallery_layout_adds_its_class(self):
+        data = build_site.read_json(build_site.MANIFEST_PATH)
+        app = next(item for item in data["apps"] if item["slug"] == "papercell")
+        page = build_site.render_detail_page(app, data["site"])
+        self.assertIn("generated-app-gallery generated-app-gallery-wide", page)
+        app["detail_page"]["gallery_layout"] = "tall"
+        with self.assertRaises(build_site.BuildError):
+            build_site.validate_manifest(data)
+
+
 if __name__ == "__main__":
     unittest.main()
