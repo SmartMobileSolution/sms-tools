@@ -27,6 +27,9 @@ PAGES = [
     ("/apps/papercell/", "Papercell"),
     ("/privacy/papercell/", "Papercell privacy policy"),
     ("/privacy/papercell/vi/", "Chính sách quyền riêng tư của Papercell"),
+    ("/apps/capobara/", "Capobara"),
+    ("/privacy/capobara/", "Capobara Privacy Policy"),
+    ("/terms/capobara/", "Capobara Terms of Use"),
 ]
 ASSETS = [
     ("/assets/images/googleplay-badge.webp", "image/"),
@@ -35,6 +38,8 @@ ASSETS = [
     ("/assets/images/cubosaic-icon.webp", "image/"),
     ("/assets/images/microsoftstore-badge.svg", "image/"),
     ("/assets/images/papercell-icon.webp", "image/"),
+    ("/assets/images/capobara-icon.webp", "image/"),
+    ("/assets/images/capobara/screenshots/screen-01.webp", "image/"),
 ]
 
 
